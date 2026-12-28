@@ -7,7 +7,7 @@ once they approve it.
 Answers run on the visitor's own AI account through [AI Connect](https://github.com/tensorpass/aiconnect). The site
 supplies the tools and the business rules, and holds no AI provider key.
 
-**Status:** design stage. The application is not built yet. The work is tracked in this repository's issues.
+**Status:** being built, one issue at a time.
 
 **Stack:** React and Vite on Netlify; Node.js, Express and Postgres on Railway; TypeScript throughout.
 
@@ -18,6 +18,21 @@ supplies the tools and the business rules, and holds no AI provider key.
 - Customer approval before any action.
 - The same tools working with OpenAI and Claude models.
 - A developer panel showing each tool call, its result and how long it took.
+
+## Run it
+
+You need Node.js 24 or later.
+
+```bash
+npm install
+npm run dev
+```
+
+The site is at http://localhost:5173 and the backend at http://localhost:3001.
+
+`npm run lint`, `npm run typecheck`, `npm test` and `npm run build` are the checks each pull request runs.
+
+## Design
 
 Read [the architecture](docs/ARCHITECTURE.md) for the design and the reasons behind it.
 
