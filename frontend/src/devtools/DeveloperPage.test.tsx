@@ -19,7 +19,7 @@ const CASE = { number: 'RPL-ABC234', kind: 'replacement', orderNumber: 'KA-1001'
   summary: 'It does not charge' };
 const show = (calls: ToolCallRecord[] = [], casesVersion = 0) => (
   <MemoryRouter>
-    <SupportContext value={{ ask: () => {}, casesVersion, calls }}><DeveloperPage /></SupportContext>
+    <SupportContext value={{ getHelp: () => {}, casesVersion, calls }}><DeveloperPage /></SupportContext>
   </MemoryRouter>
 );
 

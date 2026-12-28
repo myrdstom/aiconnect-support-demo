@@ -9,7 +9,7 @@ function SampleCustomers() {
   return (
     <section>
       <h2>Try it as a sample customer</h2>
-      <p>Each one has a different problem. Get help opens the assistant with their order details.</p>
+      <p>Each one has a different problem. Get help asks what is wrong, then passes it on with their order details.</p>
       {data ? (
         <div className="customers">
           {data.customers.map(({ name, email, story, order }) => order && (

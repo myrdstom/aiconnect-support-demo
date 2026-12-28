@@ -10,7 +10,9 @@ import { NotFoundPage } from './pages/NotFoundPage.tsx';
 import { ProductPage } from './pages/ProductPage.tsx';
 import { ProductsPage } from './pages/ProductsPage.tsx';
 import { SupportPage } from './pages/SupportPage.tsx';
+import { HelpStep } from './HelpStep.tsx';
 import { SupportContext } from './support.ts';
+import type { HelpItem } from './support.ts';
 
 // Each address gets a page of its own, so nothing loaded for one product or guide shows on the next.
 function Pages() {
@@ -50,26 +52,49 @@ export function App() {
     onCaseChange: () => setCasesVersion((version) => version + 1),
     onCall: (call: ToolCallRecord) => setCalls((earlier) => withCall(earlier, call)),
   }), []);
-  const ask = useCallback((question: string) => chat.current?.ask(question), []);
-  const support = useMemo(() => ({ ask, casesVersion, calls }), [ask, casesVersion, calls]);
+  // One of the two lies beside the page at a time: the step that asks what is wrong, or the chat.
+  const [chatOpen, setChatOpen] = useState(false);
+  const [helpItem, setHelpItem] = useState<HelpItem | null>(null);
+  // One takes the place of the other, so it appears without moving.
+  const [inPlace, setInPlace] = useState(false);
+  const isBeside = chatOpen || helpItem !== null;
+  const getHelp = useCallback((item: HelpItem) => {
+    setInPlace(isBeside);
+    setChatOpen(false);
+    setHelpItem(item);
+  }, [isBeside]);
+  const closeHelp = useCallback(() => setHelpItem(null), []);
+  const changeChat = useCallback((open: boolean) => {
+    setInPlace(open && helpItem !== null);
+    setChatOpen(open);
+    setHelpItem(null);
+  }, [helpItem]);
+  const ask = (question: string) => chat.current?.ask(question);
+  const support = useMemo(() => ({ getHelp, casesVersion, calls }), [getHelp, casesVersion, calls]);
   return (
     <SupportContext value={support}>
-      <header>
-        <nav aria-label="Main">
-          <NavLink to="/" className="brand">Kestrel Audio</NavLink>
-          <NavLink to="/" end>Support</NavLink>
-          <NavLink to="/products">Products</NavLink>
-          <NavLink to="/guides">Guides</NavLink>
-        </nav>
-      </header>
-      <Pages />
-      <footer>
-        A demo for a fictional brand. Use the sample details only: nothing here is sold, shipped or sent.{' '}
-        <a href="/products/credits.txt">Photo credits</a>{' '}
-        <Link to="/developer">Developer view</Link>
-      </footer>
+      <div className={isBeside ? 'page beside' : 'page'}>
+        <header>
+          <nav aria-label="Main">
+            <NavLink to="/" className="brand">Kestrel Audio</NavLink>
+            <NavLink to="/" end>Support</NavLink>
+            <NavLink to="/products">Products</NavLink>
+            <NavLink to="/guides">Guides</NavLink>
+          </nav>
+        </header>
+        <Pages />
+        <footer>
+          A demo for a fictional brand. Use the sample details only: nothing here is sold, shipped or sent.{' '}
+          <a href="/products/credits.txt">Photo credits</a>{' '}
+          <Link to="/developer">Developer view</Link>
+        </footer>
+      </div>
+      {helpItem ? (
+        <HelpStep key={`${helpItem.id} ${helpItem.order?.number}`} item={helpItem} inPlace={inPlace} onAsk={ask}
+          onClose={closeHelp} />
+      ) : null}
       <div className="assistant">
-        <SupportChat ref={chat} events={events} />
+        <SupportChat ref={chat} events={events} open={chatOpen} inPlace={inPlace} onOpenChange={changeChat} />
       </div>
     </SupportContext>
   );

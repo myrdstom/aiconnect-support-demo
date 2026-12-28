@@ -24,6 +24,7 @@ const cases = (page: Page) => page.locator('main .case');
 const getHelp = async (page: Page, item: string) => {
   await page.goto('/');
   await page.getByRole('button', { name: `Get help with ${item}`, exact: true }).click();
+  await page.getByRole('button', { name: 'It will not charge' }).click();
 };
 
 test('an approved replacement gives a case number, which is still there after a reload', async ({ page }) => {

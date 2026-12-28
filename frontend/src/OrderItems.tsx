@@ -2,11 +2,11 @@ import type { OrderItem } from './backend.ts';
 import { HelpButton } from './HelpButton.tsx';
 import { ProductPhoto } from './ProductPhoto.tsx';
 
-function warrantyOf({ replaced, inWarranty, warrantyEndsOn }: OrderItem): string {
+function warrantyOf({ replaced, inWarranty, warrantyEndsOn }: OrderItem) {
   if (replaced) {
     return 'Already replaced';
   }
-  return inWarranty ? `Under warranty until ${warrantyEndsOn}` : `Warranty ended ${warrantyEndsOn}`;
+  return <>{inWarranty ? 'Under warranty until' : 'Warranty ended'} <time>{warrantyEndsOn}</time></>;
 }
 
 /** The items of an order with their warranty, each with a Get help button when `helpFor` is given. */
@@ -20,7 +20,7 @@ export function OrderItems({ items, helpFor }: { items: OrderItem[]; helpFor?: {
             <strong>{item.name}</strong>
             <small>{warrantyOf(item)}</small>
           </span>
-          {helpFor ? <HelpButton name={item.name} order={helpFor} /> : null}
+          {helpFor ? <HelpButton item={{ id: item.productId, name: item.name, order: helpFor }} /> : null}
         </li>
       ))}
     </ul>
