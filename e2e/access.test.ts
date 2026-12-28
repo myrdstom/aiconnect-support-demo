@@ -78,7 +78,7 @@ for (const width of [1440, 1280, 1024, 768]) {
       // The page and the panel take about a quarter of a second to settle.
       await page.waitForTimeout(500);
       const edge = (await page.getByRole('dialog', { name: panel }).boundingBox())!.x;
-      return page.locator('header a, main .card, main .button, footer a').evaluateAll((items, left) => (
+      return page.locator('.page :is(a, button, .card)').evaluateAll((items, left) => (
         items.filter((item) => item.getBoundingClientRect().right > left).map((item) => item.textContent)
       ), edge);
     };

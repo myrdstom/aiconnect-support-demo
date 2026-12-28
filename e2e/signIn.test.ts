@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { SITE } from './addresses.ts';
+import { scriptModel } from './scriptedModel.ts';
 
 const CORS = {
   'access-control-allow-origin': SITE,
@@ -39,4 +40,20 @@ test('signing in opens a tab, which closes by itself and leaves the chat connect
   await signIn.getByRole('link', { name: 'Approve' }).click();
   await closing;
   await expect(page.getByRole('dialog', { name: 'Support assistant' }).getByText('Continue with')).toHaveCount(0);
+});
+
+test('signing out removes the account and the conversation, and lasts after a reload', async ({ page }) => {
+  await scriptModel(page, ['Try another cable.']);
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Get help with Kestrel One' }).click();
+  await page.getByRole('button', { name: 'It will not charge' }).click();
+  await expect(page.getByText('Try another cable.')).toBeVisible();
+  await page.getByRole('button', { name: 'Sign out', exact: true }).click();
+  await expect(page.getByText('Signed out')).toBeVisible();
+  await expect(page.getByText('Try another cable.')).toHaveCount(0);
+  expect(await page.evaluate(() => localStorage.getItem('aiconnect:web-account'))).toBeNull();
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Get help with Kestrel One' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Sign out', exact: true })).toHaveCount(0);
+  await expect(page.getByText('Try another cable.')).toHaveCount(0);
 });
