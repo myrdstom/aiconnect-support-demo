@@ -7,7 +7,9 @@ once they approve it.
 Answers run on the visitor's own AI account through [AI Connect](https://github.com/tensorpass/aiconnect). The site
 supplies the tools and the business rules, and holds no AI provider key.
 
-**Status:** design stage. The application is not built yet.
+**Status:** design stage. The application is not built yet. The work is tracked in this repository's issues.
+
+**Stack:** React and Vite on Netlify; Node.js, Express and Postgres on Railway; TypeScript throughout.
 
 ## What it is meant to show
 

@@ -11,7 +11,7 @@ A customer says "my headphones won't charge". The assistant should:
 3. If the steps fail, check whether they qualify for a replacement.
 4. Ask for approval, then create a simulated replacement or support ticket.
 
-**Not in scope:** real customer data, payments, emails, staff screens, user accounts, or a custom AI agent framework.
+**Not in scope:** real customer data, payments, emails, staff screens, a cart or checkout, user accounts, or a custom AI agent framework.
 
 ## 2. Overview
 
@@ -20,40 +20,59 @@ flowchart LR
     subgraph Browser
         UI[Support portal and chat]
         SDK[AI Connect<br/>conversation loop, guards, approval]
-        TS[Traced tool source]
+        W[AI Wallet]
         DEV[Developer panel]
     end
-    subgraph App["Next.js app on Vercel"]
-        MCP["/api/mcp<br/>stateless MCP server"]
-        RULES[Business rules]
-        SEARCH[Guide search]
-        DATA[(Fictional orders and guides)]
+    subgraph Netlify
+        STATIC[React app files]
+    end
+    subgraph Railway
+        MCP["/mcp<br/>MCP server"]
+        REST["/api<br/>REST endpoints"]
+        CORE[Business rules and guide search]
+        DB[(Postgres)]
     end
     AI[Visitor's AI account<br/>OpenAI or Claude]
 
+    STATIC -->|loads| UI
     UI --> SDK
-    SDK <-->|messages and tool requests| AI
-    SDK --> TS
-    TS -->|MCP over HTTP| MCP
-    TS -.->|calls and timings| DEV
-    MCP --> RULES --> DATA
-    MCP --> SEARCH --> DATA
+    SDK <--> W
+    W <-->|messages and tool requests| AI
+    SDK -->|tool calls over HTTP| MCP
+    SDK -.->|calls and timings| DEV
+    UI -->|products, orders, guides| REST
+    MCP --> CORE
+    REST --> CORE
+    CORE --> DB
 ```
 
-The conversation loop runs in the browser, not on our server. Our server never calls an AI model and never receives
-the conversation. It sees only the arguments of each tool call.
+### What calls the model
+
+The visitor's browser does, using the visitor's own AI account. Our backend never calls a model:
+
+1. AI Connect sends the question, our instructions and the tool list to AI Wallet, which calls OpenAI or Claude.
+2. The model cannot run anything itself. It replies with a request, such as "call `lookup_order`".
+3. AI Connect sends that request from the page to our MCP server, which runs ordinary code and returns a result.
+4. AI Connect gives the result to the model, and repeats until the model has an answer.
+
+Without the wallet, a visitor can sign in with OpenRouter or TensorPass, or use TensorPass's few free answers. Our
+backend still calls no model. It sees the arguments of each tool call, and never the whole conversation.
 
 ## 3. Components
 
-| Component | Responsibility |
-| --- | --- |
-| Support portal | Pages for the store, the guides and the sample customers to try |
-| Chat | AI Connect's React panel, with our instructions, approval rules and result cards |
-| Traced tool source | Wraps AI Connect's MCP client to record each call, result, error and duration |
-| Developer panel | Shows that record, and the provider and model where AI Connect reports them |
-| MCP server | Validates input, limits requests, runs a tool and returns a clear result or error |
-| Business rules | Plain functions deciding warranty and replacement eligibility, with no AI or HTTP code |
-| Guide search | Splits guides by heading and ranks sections with BM25 keyword scoring |
+| Component | Where | Responsibility |
+| --- | --- | --- |
+| Support portal | Frontend | Product catalogue, product pages, guides, and the chosen sample customer's orders |
+| Chat | Frontend | AI Connect's React panel with our instructions, approval rules, product cards and case cards |
+| Developer panel | Frontend | Each tool call with its input, result, error and duration, recorded by a wrapper around AI Connect's MCP client |
+| Data tab | Frontend | Read-only view of the sample orders and the visitor's own cases |
+| MCP server | Backend | Tools for the model: validates input, limits requests, returns a clear result or error |
+| REST API | Backend | Read-only data for the pages |
+| Business rules | Backend | Plain functions for warranty and replacement eligibility, with no AI, HTTP or database code |
+| Guide search | Backend | Splits guides by heading and ranks sections with BM25 keyword scoring |
+
+**Stack:** TypeScript throughout. React and Vite for the frontend; Node.js, Express, Drizzle and Postgres for the
+backend. Both live in this repository as npm workspaces.
 
 ## 4. Tools
 
@@ -63,7 +82,7 @@ the conversation. It sees only the arguments of each tool call.
 | `search_guides` | symptom, product (optional) | best sections with links | No |
 | `check_replacement` | order number, email, item | eligible or not, with the reason | No |
 | `request_replacement` | order number, email, item, fault | simulated case number | Yes, needs approval |
-| `create_ticket` | email, summary, order number (optional) | simulated ticket number | Yes, needs approval |
+| `create_ticket` | order number, email, summary | simulated ticket number | Yes, needs approval |
 
 AI Connect allows 6 model steps per question by default, the last without tools, and 8 tool calls. Search therefore
 returns whole guide sections, so the model does not need a second call to read one.
@@ -127,29 +146,45 @@ tokens, which the server can verify.
 | Tool error or timeout | Clear error in the chat and developer panel; actions are never retried automatically |
 | Same action sent twice | Same case number returned (section 8) |
 
-## 8. State and duplicates
+## 8. Data
 
-The server stores nothing, which suits serverless hosting and means there is no visitor data to protect.
+| Table | Holds |
+| --- | --- |
+| `products` | 30 products in six categories, with price, specs, warranty length and photo path |
+| `customers` | 6 sample customers and about 200 background customers |
+| `orders`, `order_items` | Purchases, linked to customers and products |
+| `cases` | Replacements and tickets, each with the visitor session that created it |
 
-Browsers can resend a request when a connection drops, and AI Connect sends an idempotency key for this. Honouring
-that key normally needs a database. Instead, a replacement's case number is calculated from the order and item with
-a secret key, so repeating a request gives the same case. A ticket number is calculated from the idempotency key.
+**Seed data.** Products and the six sample customers are written by hand, because each sample customer has to show a
+specific outcome. Faker fills in the background customers and orders, with a fixed seed and reference date so tests
+are repeatable. All emails use `example.com`. Purchase dates are relative to the day the data is seeded, and warranty
+end dates are calculated from them.
 
-**Trade-off:** cases cannot be listed or tracked later. A real system would store them, with a unique constraint on
-the key.
+**Local and tests** use PGlite, which runs Postgres inside Node. **Production** uses Postgres on Railway.
 
-Order dates are set relative to today, so the in-warranty and expired examples keep working.
+**Visitor sessions.** The browser creates a random session ID and sends it with each request. A visitor sees only
+the cases from their own session, and one visitor's replacement does not block another's. This separates demo
+visitors; it is not a login.
+
+**Duplicates.** Browsers can resend a request when a connection drops, and AI Connect sends an idempotency key with
+each tool call for this. The database enforces two unique constraints: one case per idempotency key, and one
+replacement per order item in a session. A repeat returns the existing case.
+
+**Clean-up.** Cases older than 24 hours are deleted, so visitors' text is not kept.
 
 ## 9. Security and privacy
 
 - No AI provider key exists in the project. The TensorPass site key is public by design.
-- The only server secret signs case numbers. It is kept in an environment variable.
+- The database URL is the only backend secret, and is held in Railway's settings.
+- The frontend and backend have different addresses, so the backend accepts browser requests only from the frontend's
+  address (CORS). This does not stop calls made outside a browser, so the server's own checks still matter.
 - Inputs have strict schemas and length limits, and request bodies are capped.
-- Requests are limited per visitor address. The counter is in memory, so on serverless hosting it is approximate; a
-  shared store would make it exact.
+- Requests are limited per visitor address. The counter is in memory, which is exact for one backend instance; running
+  several would need a shared store.
 - The page tells visitors to use the sample customers only. The AI provider receives the conversation, and AI
   Connect's docs say free answers may be used to train models.
-- AI Connect's guards limit links to allowed hosts and mark tool results as data, not instructions.
+- AI Connect's guards limit links to allowed hosts and mark tool results as data, not instructions. They also block
+  images in written answers, so product photos appear only in cards drawn by our own code.
 
 ## 10. OpenAI and Claude
 
@@ -161,39 +196,44 @@ need a connected account.
 
 | Level | Covers |
 | --- | --- |
-| Unit | Warranty limits, eligibility, case numbers, search ranking |
+| Unit | Warranty limits, eligibility, seed data, search ranking |
+| Database and API | Constraints, session separation, REST responses, CORS and request limits |
 | MCP | Every tool through a real MCP client: valid, invalid, oversized and repeated calls |
 | Browser | Full conversations with scripted model replies: approve, decline, tool failure, reload, mobile, keyboard |
 | Model evaluation | About 15 conversations on one OpenAI and one Claude model, scored on tool choice, rule-following and links |
 
-The first three run on every change without an AI account. The evaluation is run by hand, since it needs real accounts.
+All but the last run on every change without an AI account. The evaluation is run by hand, since it needs real accounts.
 
 ## 12. Decisions
 
 | Decision | Reason | Alternative |
 | --- | --- | --- |
 | Support portal | AI Connect's own examples are bookshops | A store would look like a copy |
-| Next.js, one app | Page and MCP server share an address, so no cross-origin setup; deploys to Vercel | Separate React and Node apps |
+| Separate frontend and backend | Static files suit Netlify; a long-running Node service suits Railway | One Next.js app: no CORS, but a less distinct backend |
+| Express | Widely known, and supported by the MCP SDK | Fastify |
+| Postgres | Cases can be looked up, and duplicates are prevented by the database | Files in the project |
 | AI Connect's own loop | It is what the demo exists to show | A custom loop or OpenCode |
 | Keyword search | Small set of guides, no key or extra service, easy to test | Embeddings, if wording mismatches hurt results |
-| No database | Nothing real to keep | Postgres, for real cases |
+| Free-licence photos, stored in the project | Realistic, and no dependency on another site | Illustrations |
 
 ## 13. Planned layout
 
 ```text
-app/            pages, chat and the /api/mcp route
-components/     developer panel, result cards, approval details
-lib/support/    business rules and fictional data
-lib/guides/     guide content and search
-lib/mcp/        tool definitions, limits, traced tool source
-tests/          browser tests and model evaluation
+backend/
+  src/domain/     warranty and replacement rules
+  src/db/         schema, migrations, seed data
+  src/guides/     guide content and search
+  src/mcp/        MCP tools
+  src/http/       REST endpoints, CORS, request limits
+frontend/
+  src/pages/      catalogue, product, guides, orders
+  src/chat/       AI Connect setup, cards, approval, traced tool source
+  src/devtools/   developer panel and Data tab
+  public/products/  photos
+e2e/              browser tests with scripted model replies
+docs/             architecture, photo credits
 ```
 
 ## 14. Build order
 
-1. Business rules, data and search, tests first.
-2. MCP server and its tests.
-3. Portal, chat, approval and developer panel.
-4. Browser tests with scripted replies.
-5. Checks with real OpenAI and Claude models.
-6. Publish, after review.
+The work is split into the repository's GitHub issues, in order. Each issue becomes one pull request.
