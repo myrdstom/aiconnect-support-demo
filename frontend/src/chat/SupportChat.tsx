@@ -7,16 +7,17 @@ import type { Product } from '../backend.ts';
 import { ActionDetails } from './ActionDetails.tsx';
 import { APPROVAL, SUGGESTIONS, SYSTEM, TOOL_LABELS } from './assistant.ts';
 import { SupportTools } from './supportTools.ts';
+import type { ToolEvents } from './supportTools.ts';
 import { ToolCards } from './ToolCards.tsx';
 
 export interface SupportChatProps {
   ref?: Ref<AiModuleHandle>;
-  // Called when the assistant may have created a case. The chat keeps the first one it is given.
-  onCaseChange: () => void;
+  // What the page does as tools run. The chat keeps the first set it is given.
+  events: ToolEvents;
 }
 
-export function SupportChat({ ref, onCaseChange }: SupportChatProps) {
-  const [tools] = useState(() => new SupportTools(onCaseChange));
+export function SupportChat({ ref, events }: SupportChatProps) {
+  const [tools] = useState(() => new SupportTools(events));
   const { data } = useBackend<{ products: Product[] }>('/api/products');
   const nameOf = (id: unknown) => data?.products.find((product) => product.id === id)?.name;
   return (

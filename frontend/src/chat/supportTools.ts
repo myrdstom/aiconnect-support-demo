@@ -2,24 +2,33 @@
 
 import { McpToolSource } from '@tensorpass/aiconnect';
 import { BACKEND_URL, backendFetch } from '../backend.ts';
+import { recordCall } from '../devtools/recordCall.ts';
+import type { ReportCall } from '../devtools/recordCall.ts';
 
 const CREATES_CASE = new Set(['request_replacement', 'create_ticket']);
 
-/** The tools, with a call to `onCaseChange` after each one that may have created a case. */
-export class SupportTools extends McpToolSource {
-  readonly #onCaseChange: () => void;
+export interface ToolEvents {
+  // A case may have been created.
+  onCaseChange: () => void;
+  onCall: ReportCall;
+}
 
-  constructor(onCaseChange: () => void) {
+/** The tools, which report each call and each change they may have made. */
+export class SupportTools extends McpToolSource {
+  readonly #events: ToolEvents;
+
+  constructor(events: ToolEvents) {
     super(`${BACKEND_URL}/mcp`, 'kestrel-support-site', { fetch: backendFetch });
-    this.#onCaseChange = onCaseChange;
+    this.#events = events;
   }
 
   override async callTool(...call: Parameters<McpToolSource['callTool']>) {
+    const [name, input] = call;
     try {
-      return await super.callTool(...call);
+      return await recordCall({ name, input }, () => super.callTool(...call), this.#events.onCall);
     } finally {
-      if (CREATES_CASE.has(call[0])) {
-        this.#onCaseChange();
+      if (CREATES_CASE.has(name)) {
+        this.#events.onCaseChange();
       }
     }
   }
