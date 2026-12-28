@@ -3,10 +3,12 @@
 import { sql } from 'drizzle-orm';
 import express from 'express';
 import type { ErrorRequestHandler, Express } from 'express';
+import { createGuideSearch } from '../guides/search.ts';
+import { createMcpRoute } from '../mcp/route.ts';
 import { createApi } from './api.ts';
 import type { ApiOptions } from './api.ts';
 import { browserAccess } from './browserAccess.ts';
-import { RequestError, sendError } from './errors.ts';
+import { RequestError, bodyError, sendError } from './errors.ts';
 import { rateLimit } from './rateLimit.ts';
 
 export interface AppOptions extends ApiOptions {
@@ -33,14 +35,18 @@ export function createApp({ webOrigin, requestsPerMinute, logError = console.err
 
   app.use(browserAccess(webOrigin), rateLimit(requestsPerMinute));
   app.use('/api', createApi(options));
+  app.use('/mcp', createMcpRoute({
+    desk: options.desk, guides: options.guides, searchGuides: createGuideSearch(options.guides), webOrigin,
+  }));
 
   app.use((_request, response) => sendError(response, 'not_found', 'Nothing exists at this address.'));
 
   const answerError: ErrorRequestHandler = (error, _request, response, next) => {
+    const known = error instanceof RequestError ? error : bodyError(error);
     if (response.headersSent) {
       next(error);
-    } else if (error instanceof RequestError) {
-      sendError(response, error.code, error.message);
+    } else if (known) {
+      sendError(response, known.code, known.message);
     } else {
       logError(error);
       sendError(response, 'server_error', 'Something went wrong on our side.');

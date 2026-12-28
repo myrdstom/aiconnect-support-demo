@@ -8,7 +8,7 @@ const search = createGuideSearch(guides);
 
 // What customers write, with the section that should help them.
 const QUESTIONS: [string, string][] = [
-  ['my headphones won\'t charge', 'charging#nothing-happens-when-you-plug-it-in'],
+  ['my headphones won\'t charge', 'charging#it-will-not-charge-or-turn-on'],
   ['battery dies after an hour', 'battery-life#the-battery-runs-out-quickly'],
   ['earbuds case light does not come on', 'charging#the-earbud-case-does-not-charge'],
   ['can\'t find the speaker in my bluetooth list', 'bluetooth-pairing#it-does-not-appear-in-the-bluetooth-list'],
