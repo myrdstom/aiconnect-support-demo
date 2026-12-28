@@ -186,13 +186,7 @@ replacement per order item in a session. A repeat returns the existing case.
 - AI Connect's guards limit links to allowed hosts and mark tool results as data, not instructions. They also block
   images in written answers, so product photos appear only in cards drawn by our own code.
 
-## 10. OpenAI and Claude
-
-The visitor picks the account and model in AI Wallet, so the page does not choose a provider or run both side by side.
-The tools and instructions are identical for each. Free answers do not report which model replied, so comparisons
-need a connected account.
-
-## 11. Testing
+## 10. Testing
 
 | Level | Covers |
 | --- | --- |
@@ -204,7 +198,7 @@ need a connected account.
 
 All but the last run on every change without an AI account. The evaluation is run by hand, since it needs real accounts.
 
-## 12. Decisions
+## 11. Decisions
 
 | Decision | Reason | Alternative |
 | --- | --- | --- |
@@ -216,7 +210,7 @@ All but the last run on every change without an AI account. The evaluation is ru
 | Keyword search | Small set of guides, no key or extra service, easy to test | Embeddings, if wording mismatches hurt results |
 | Free-licence photos, stored in the project | Realistic, and no dependency on another site | Illustrations |
 
-## 13. Planned layout
+## 12. Planned layout
 
 ```text
 backend/
@@ -234,6 +228,6 @@ e2e/              browser tests with scripted model replies
 docs/             architecture, photo credits
 ```
 
-## 14. Build order
+## 13. Build order
 
 The work is split into the repository's GitHub issues, in order. Each issue becomes one pull request.
