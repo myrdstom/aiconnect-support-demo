@@ -66,7 +66,7 @@ test('guides are listed without their text, and one guide has all of it', async 
   expect(list.guides).toHaveLength(13);
   expect(list.guides[0]).not.toHaveProperty('sections');
   const { body } = await get('/api/guides/charging');
-  expect(body.guide.sections[0].anchor).toBe('nothing-happens-when-you-plug-it-in');
+  expect(body.guide.sections[0].anchor).toBe('it-will-not-charge-or-turn-on');
 });
 
 test('the six sample customers come with their story and order', async () => {
