@@ -30,6 +30,13 @@ npm run dev
 
 The site is at http://localhost:5173 and the backend at http://localhost:3001.
 
+To talk to the assistant, connect an AI account in the chat: ChatGPT, Claude and others through the AI Wallet browser
+extension, or an OpenRouter account with no install. TensorPass accounts and free answers also need a site key; copy
+`frontend/.env.example` to `frontend/.env.local` and add it there.
+
+Then press **Get help** beside a sample customer. Maya's headphones can be replaced, Tom's earbuds are out of warranty,
+and Diego's were already replaced.
+
 The backend creates and fills its own database in `backend/.data`. `npm run db:reset -w backend` puts it back to its
 starting point; stop the backend first.
 
