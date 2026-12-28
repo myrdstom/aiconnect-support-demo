@@ -6,7 +6,9 @@ import { App } from './App.tsx';
 import { MAYA, PRODUCT, fakeBackend } from './testBackend.ts';
 
 const ask = vi.hoisted(() => vi.fn());
-vi.mock('@tensorpass/aiconnect-react', () => ({ useAiConnect: () => ({ state: { status: 'noWallet' } }) }));
+vi.mock('@tensorpass/aiconnect-react', () => ({
+  useAiConnect: () => ({ state: { status: 'connected', providerName: 'Claude' }, isPickerOpen: false }),
+}));
 vi.mock('./chat/SupportChat.tsx', async () => {
   const { useImperativeHandle } = await import('react');
   return {

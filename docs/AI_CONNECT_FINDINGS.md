@@ -23,3 +23,14 @@ page's banner.
 **Possible fix:** use a `<div>` for the chat's header. It already has a heading that names the dialog.
 
 **In this project:** the accessibility test of the open chat leaves those two rules out, and runs every other one.
+
+## The second line of a choice in the connect window has too little contrast
+
+**Version:** `@tensorpass/aiconnect-react` 0.1.28
+
+**What happens:** in the window where a visitor picks their AI, axe reports `color-contrast` for the small lines "5 free
+answers a week" and, on this site's accent colour, "The accounts you added there".
+
+**Why:** the line is drawn at 80% opacity over a colour that has little contrast to spare.
+
+**In this project:** our styles draw those lines at full strength.

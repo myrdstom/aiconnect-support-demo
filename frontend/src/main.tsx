@@ -6,6 +6,7 @@ import { AiConnectProvider } from '@tensorpass/aiconnect-react';
 import '@tensorpass/aiconnect-react/styles.css';
 import './styles.css';
 import { App } from './App.tsx';
+import { CONNECT_MESSAGES } from './connectMessages.ts';
 import { openSignInAsTab } from './signInTab.ts';
 
 openSignInAsTab();
@@ -15,7 +16,7 @@ const client = new AiConnect({ siteKey: import.meta.env.VITE_TENSORPASS_SITE_KEY
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <AiConnectProvider client={client} locale="en">
+    <AiConnectProvider client={client} locale="en" messages={CONNECT_MESSAGES}>
       <BrowserRouter>
         <App />
       </BrowserRouter>

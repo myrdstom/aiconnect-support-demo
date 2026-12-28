@@ -3,6 +3,7 @@
 
 import { useEffect, useId, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
+import { useAiConnect } from '@tensorpass/aiconnect-react';
 import { useBackend } from './backend.ts';
 import type { GuideSummary } from './backend.ts';
 import { ProductPhoto } from './ProductPhoto.tsx';
@@ -39,6 +40,7 @@ export interface HelpStepProps {
 
 export function HelpStep({ item, inPlace, onAsk, onClose }: HelpStepProps) {
   const { data, error } = useBackend<{ guides: GuideSummary[] }>(`/api/products/${item.id}`);
+  const { isPickerOpen } = useAiConnect();
   const [text, setText] = useState('');
   const headingId = useId();
   const heading = useRef<HTMLHeadingElement>(null);
@@ -53,7 +55,11 @@ export function HelpStep({ item, inPlace, onAsk, onClose }: HelpStepProps) {
     };
   }, []);
 
+  // The window to choose an AI lies over this step, and takes the Escape while it is open.
   useEffect(() => {
+    if (isPickerOpen) {
+      return undefined;
+    }
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape' && !event.isComposing) {
         onClose();
@@ -61,7 +67,7 @@ export function HelpStep({ item, inPlace, onAsk, onClose }: HelpStepProps) {
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [onClose]);
+  }, [onClose, isPickerOpen]);
 
   const ask = (problem: string) => onAsk(questionAbout(item, problem));
   const submit = (event: FormEvent) => {

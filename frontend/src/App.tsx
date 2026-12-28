@@ -14,6 +14,7 @@ import { HelpStep } from './HelpStep.tsx';
 import { SignOut } from './SignOut.tsx';
 import { SupportContext } from './support.ts';
 import type { HelpItem } from './support.ts';
+import { useAskOnceConnected } from './useAskOnceConnected.ts';
 
 // Each address gets a page of its own, so nothing loaded for one product or guide shows on the next.
 function Pages() {
@@ -70,7 +71,7 @@ export function App() {
     setChatOpen(open);
     setHelpItem(null);
   }, [helpItem]);
-  const ask = (question: string) => chat.current?.ask(question);
+  const ask = useAskOnceConnected(useCallback((question: string) => chat.current?.ask(question), []));
   const support = useMemo(() => ({ getHelp, casesVersion, calls }), [getHelp, casesVersion, calls]);
   return (
     <SupportContext value={support}>
