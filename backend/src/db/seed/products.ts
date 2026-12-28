@@ -60,7 +60,7 @@ export const PRODUCTS: (typeof products.$inferInsert)[] = [
   {
     id: 'kestrel-loop', name: 'Kestrel Loop', category: 'earbuds',
     priceCents: 5900, warrantyMonths: 12,
-    description: 'Wireless earphones joined by a neckband, so they are hard to lose.',
+    description: 'Wireless earphones joined by a soft cord, so they are hard to lose.',
     specs: { Battery: '14 hours', Connection: 'Bluetooth 5.2', Charging: 'USB-C' },
   },
   {
@@ -78,7 +78,7 @@ export const PRODUCTS: (typeof products.$inferInsert)[] = [
   {
     id: 'kestrel-roam', name: 'Kestrel Roam', category: 'portable-speakers',
     priceCents: 12900, warrantyMonths: 24,
-    description: 'A cylinder speaker with sound in every direction.',
+    description: 'A cylinder speaker with sound and light in every direction.',
     specs: { Battery: '16 hours', Connection: 'Bluetooth 5.3, 3.5 mm', 'Water resistance': 'IPX5' },
   },
   {
@@ -90,7 +90,7 @@ export const PRODUCTS: (typeof products.$inferInsert)[] = [
   {
     id: 'kestrel-retro', name: 'Kestrel Retro', category: 'portable-speakers',
     priceCents: 14900, warrantyMonths: 24,
-    description: 'A portable speaker with a vintage grille and real dials.',
+    description: 'A portable speaker with a vintage grille and real buttons.',
     specs: { Battery: '15 hours', Connection: 'Bluetooth 5.2, 3.5 mm', Controls: 'Volume, bass and treble dials' },
   },
   {
@@ -156,7 +156,7 @@ export const PRODUCTS: (typeof products.$inferInsert)[] = [
   {
     id: 'usb-c-cable', name: 'USB-C Charging Cable', category: 'accessories',
     priceCents: 1200, warrantyMonths: 6,
-    description: 'A braided charging cable for every Kestrel product with USB-C.',
+    description: 'A charging cable for every Kestrel product with USB-C.',
     specs: { Length: '1.5 m', Connectors: 'USB-A to USB-C' },
   },
   {
