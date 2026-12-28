@@ -1,0 +1,67 @@
+import { useBackend } from '../backend.ts';
+import type { SampleCustomer, SupportCase } from '../backend.ts';
+import { LoadState } from '../LoadState.tsx';
+import { OrderItems } from '../OrderItems.tsx';
+import { useSupport } from '../support.ts';
+
+function SampleCustomers() {
+  const { data, error } = useBackend<{ customers: SampleCustomer[] }>('/api/sample-customers');
+  return (
+    <section>
+      <h2>Try it as a sample customer</h2>
+      <p>Each one has a different problem. Get help opens the assistant with their order details.</p>
+      {data ? (
+        <div className="customers">
+          {data.customers.map(({ name, email, story, order }) => order && (
+            <article key={email} className="card">
+              <h3>{name}</h3>
+              <p>{story}</p>
+              <small>Order {order.number} · {email}</small>
+              <OrderItems items={order.items} helpFor={{ number: order.number, email }} />
+            </article>
+          ))}
+        </div>
+      ) : <LoadState what="sample customers" error={error} />}
+    </section>
+  );
+}
+
+const caseTitle = (kind: SupportCase['kind'], productName: string | null) => (
+  kind === 'replacement' ? `Replacement for ${productName}` : 'Support ticket'
+);
+
+function Cases() {
+  const { casesVersion } = useSupport();
+  const { data, error } = useBackend<{ cases: SupportCase[] }>('/api/cases', casesVersion);
+  return (
+    <section>
+      <h2>Your cases</h2>
+      {data ? null : <LoadState what="cases" error={error} />}
+      {data?.cases.length === 0 ? <p>None yet. A replacement or ticket you approve appears here.</p> : null}
+      {data?.cases.map(({ number, kind, orderNumber, productName, summary }) => (
+        <article key={number} className="card case">
+          <strong className="number">{number}</strong>
+          <small>{caseTitle(kind, productName)}, order {orderNumber}</small>
+          <p>{summary}</p>
+        </article>
+      ))}
+    </section>
+  );
+}
+
+export function SupportPage() {
+  return (
+    <>
+      <title>Kestrel Audio Support</title>
+      <div className="lead">
+        <h1>What can we help you fix?</h1>
+        <p>
+          The support assistant finds the order, looks through our guides and arranges a replacement or a ticket once
+          you approve it. It answers with your own AI account.
+        </p>
+      </div>
+      <Cases />
+      <SampleCustomers />
+    </>
+  );
+}

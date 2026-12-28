@@ -12,6 +12,11 @@ export function fakeBackend(answers: Record<string, unknown>) {
   return fetcher;
 }
 
+export const PRODUCT = {
+  id: 'kestrel-one', name: 'Kestrel One', category: 'headphones', priceCents: 19900, warrantyMonths: 24,
+  description: 'Everyday wireless headphones.', specs: { Battery: '35 hours' },
+};
+
 export const MAYA = {
   name: 'Maya Chen', email: 'maya.chen@example.com', story: 'Headphones that will not charge.',
   order: {

@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import type { Ref } from 'react';
-import { AiChatInline } from '@tensorpass/aiconnect-react';
+import { AiChatPanel } from '@tensorpass/aiconnect-react';
 import type { AiModuleHandle } from '@tensorpass/aiconnect-react';
+import { useBackend } from '../backend.ts';
+import type { Product } from '../backend.ts';
 import { ActionDetails } from './ActionDetails.tsx';
 import { APPROVAL, SUGGESTIONS, SYSTEM, TOOL_LABELS } from './assistant.ts';
 import { SupportTools } from './supportTools.ts';
@@ -15,10 +17,12 @@ export interface SupportChatProps {
 
 export function SupportChat({ ref, onCaseChange }: SupportChatProps) {
   const [tools] = useState(() => new SupportTools(onCaseChange));
+  const { data } = useBackend<{ products: Product[] }>('/api/products');
+  const nameOf = (id: unknown) => data?.products.find((product) => product.id === id)?.name;
   return (
-    <AiChatInline ref={ref} system={SYSTEM} tools={tools} title="Support assistant" intro="What can we help you fix?"
+    <AiChatPanel ref={ref} system={SYSTEM} tools={tools} title="Support assistant" launcherLabel="Ask the assistant" intro="What can we help you fix?"
       placeholder="Describe the problem" suggestions={SUGGESTIONS} toolLabels={TOOL_LABELS} approval={APPROVAL}
-      approvalDetails={(call) => <ActionDetails call={call} />}
+      approvalDetails={(call) => <ActionDetails call={call} itemName={nameOf(call.arguments.productId)} />}
       renderToolResults={(turn) => <ToolCards tools={turn.tools} />}
       footer="Demo data only. Do not enter real personal details." />
   );
