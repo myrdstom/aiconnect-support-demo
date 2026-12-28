@@ -1,4 +1,6 @@
 import type { OrderItem } from './backend.ts';
+import { HelpButton } from './HelpButton.tsx';
+import { ProductPhoto } from './ProductPhoto.tsx';
 
 function warrantyOf({ replaced, inWarranty, warrantyEndsOn }: OrderItem): string {
   if (replaced) {
@@ -7,21 +9,18 @@ function warrantyOf({ replaced, inWarranty, warrantyEndsOn }: OrderItem): string
   return inWarranty ? `Under warranty until ${warrantyEndsOn}` : `Warranty ended ${warrantyEndsOn}`;
 }
 
-/** The items of an order with their warranty, each with a Get help button when `onHelp` is given. */
-export function OrderItems({ items, onHelp }: { items: OrderItem[]; onHelp?: (item: OrderItem) => void }) {
+/** The items of an order with their warranty, each with a Get help button when `helpFor` is given. */
+export function OrderItems({ items, helpFor }: { items: OrderItem[]; helpFor?: { number: string; email: string } }) {
   return (
     <ul className="items">
       {items.map((item) => (
         <li key={item.productId}>
+          <ProductPhoto id={item.productId} />
           <span>
             <strong>{item.name}</strong>
             <small>{warrantyOf(item)}</small>
           </span>
-          {onHelp ? (
-            <button type="button" aria-label={`Get help with ${item.name}`} onClick={() => onHelp(item)}>
-              Get help
-            </button>
-          ) : null}
+          {helpFor ? <HelpButton name={item.name} order={helpFor} /> : null}
         </li>
       ))}
     </ul>

@@ -1,5 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { BrowserRouter } from 'react-router';
 import { AiConnect } from '@tensorpass/aiconnect';
 import { AiConnectProvider } from '@tensorpass/aiconnect-react';
 import '@tensorpass/aiconnect-react/styles.css';
@@ -12,7 +13,9 @@ const client = new AiConnect({ siteKey: import.meta.env.VITE_TENSORPASS_SITE_KEY
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <AiConnectProvider client={client} locale="en">
-      <App />
+      <BrowserRouter>
+        <App />
+      </BrowserRouter>
     </AiConnectProvider>
   </StrictMode>,
 );
