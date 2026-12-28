@@ -1,10 +1,11 @@
 // Starts the backend: opens the database, seeds it for today and listens on the port the host chose. Every hour it
 // deletes old cases and moves the orders' dates to the current day.
 
-import { DATABASE_LOCATION, PORT } from './config.ts';
+import { DATABASE_LOCATION, PORT, REQUESTS_PER_MINUTE, WEB_ORIGIN } from './config.ts';
 import { openDatabase } from './db/database.ts';
 import { seedDatabase } from './db/seed/seed.ts';
 import { today } from './domain/days.ts';
+import { loadGuides } from './guides/guides.ts';
 import { createApp } from './http/app.ts';
 import { createSupportDesk } from './support/supportDesk.ts';
 
@@ -22,7 +23,10 @@ const tidying = setInterval(() => {
   tidy().catch((error: unknown) => console.error('The hourly tidy failed', error));
 }, HOUR_MS);
 
-const server = createApp().listen(PORT, (error) => {
+const app = createApp({
+  db, desk, guides: loadGuides(), webOrigin: WEB_ORIGIN, requestsPerMinute: REQUESTS_PER_MINUTE,
+});
+const server = app.listen(PORT, (error) => {
   if (error) {
     throw error;
   }

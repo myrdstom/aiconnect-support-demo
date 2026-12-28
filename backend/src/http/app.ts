@@ -1,19 +1,52 @@
 // The HTTP application, separate from the process that listens, so tests can call it without opening a port.
 
+import { sql } from 'drizzle-orm';
 import express from 'express';
-import type { Express } from 'express';
+import type { ErrorRequestHandler, Express } from 'express';
+import { createApi } from './api.ts';
+import type { ApiOptions } from './api.ts';
+import { browserAccess } from './browserAccess.ts';
+import { RequestError, sendError } from './errors.ts';
+import { rateLimit } from './rateLimit.ts';
 
-export function createApp(): Express {
+export interface AppOptions extends ApiOptions {
+  // The address of the site whose pages may use this backend.
+  webOrigin: string;
+  requestsPerMinute: number;
+  logError?: (error: unknown) => void;
+}
+
+export function createApp({ webOrigin, requestsPerMinute, logError = console.error, ...options }: AppOptions): Express {
   const app = express();
   app.disable('x-powered-by');
 
-  app.get('/health', (_request, response) => {
-    response.json({ status: 'ok' });
+  // Ahead of the limits, since the host asks often and from one address.
+  app.get('/health', async (_request, response) => {
+    try {
+      await options.db.execute(sql`select 1`);
+      response.json({ status: 'ok' });
+    } catch (error) {
+      logError(error);
+      response.status(503).json({ status: 'database unavailable' });
+    }
   });
 
-  app.use((_request, response) => {
-    response.status(404).json({ error: { code: 'not_found', message: 'Nothing exists at this address.' } });
-  });
+  app.use(browserAccess(webOrigin), rateLimit(requestsPerMinute));
+  app.use('/api', createApi(options));
+
+  app.use((_request, response) => sendError(response, 'not_found', 'Nothing exists at this address.'));
+
+  const answerError: ErrorRequestHandler = (error, _request, response, next) => {
+    if (response.headersSent) {
+      next(error);
+    } else if (error instanceof RequestError) {
+      sendError(response, error.code, error.message);
+    } else {
+      logError(error);
+      sendError(response, 'server_error', 'Something went wrong on our side.');
+    }
+  };
+  app.use(answerError);
 
   return app;
 }
