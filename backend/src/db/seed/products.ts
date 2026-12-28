@@ -1,0 +1,186 @@
+// The 30 products, written by hand so that names, prices and specs make sense together.
+
+import type { products } from '../schema.ts';
+
+export const PRODUCTS: (typeof products.$inferInsert)[] = [
+  {
+    id: 'kestrel-one', name: 'Kestrel One', category: 'headphones',
+    priceCents: 19900, warrantyMonths: 24,
+    description: 'Our everyday wireless headphones, with noise cancelling and a soft folding frame.',
+    specs: { Battery: '35 hours', Connection: 'Bluetooth 5.3, 3.5 mm', Charging: 'USB-C' },
+  },
+  {
+    id: 'kestrel-studio', name: 'Kestrel Studio', category: 'headphones',
+    priceCents: 24900, warrantyMonths: 24,
+    description: 'Closed-back wired headphones with an even sound for recording and mixing.',
+    specs: { Connection: '3.5 mm, 6.35 mm adapter', Impedance: '48 ohms', Cable: '3 m, detachable' },
+  },
+  {
+    id: 'kestrel-lite', name: 'Kestrel Lite', category: 'headphones',
+    priceCents: 7900, warrantyMonths: 24,
+    description: 'Light on-ear wireless headphones for commuting.',
+    specs: { Battery: '24 hours', Connection: 'Bluetooth 5.2', Charging: 'USB-C' },
+  },
+  {
+    id: 'kestrel-arena', name: 'Kestrel Arena', category: 'headphones',
+    priceCents: 12900, warrantyMonths: 24,
+    description: 'A wireless gaming headset with a clear boom microphone.',
+    specs: { Battery: '28 hours', Connection: '2.4 GHz adapter, 3.5 mm', Charging: 'USB-C' },
+  },
+  {
+    id: 'kestrel-heritage', name: 'Kestrel Heritage', category: 'headphones',
+    priceCents: 17900, warrantyMonths: 24,
+    description: 'Open-back wired headphones with a retro look and a wide sound.',
+    specs: { Connection: '3.5 mm', Impedance: '64 ohms', Cable: '1.8 m, detachable' },
+  },
+  {
+    id: 'kestrel-buds', name: 'Kestrel Buds', category: 'earbuds',
+    priceCents: 9900, warrantyMonths: 12,
+    description: 'Small wireless earbuds with a pocket charging case.',
+    specs: { Battery: '7 hours, 28 with case', Connection: 'Bluetooth 5.3', Charging: 'USB-C case' },
+  },
+  {
+    id: 'buds-sport', name: 'Kestrel Buds Sport', category: 'earbuds',
+    priceCents: 11900, warrantyMonths: 12,
+    description: 'Wireless earbuds with ear hooks, made for sweat and rain.',
+    specs: { Battery: '9 hours, 36 with case', Connection: 'Bluetooth 5.3', 'Water resistance': 'IPX5' },
+  },
+  {
+    id: 'buds-pro', name: 'Kestrel Buds Pro', category: 'earbuds',
+    priceCents: 17900, warrantyMonths: 12,
+    description: 'Noise cancelling earbuds with a transparency mode.',
+    specs: { Battery: '6 hours, 30 with case', Connection: 'Bluetooth 5.4', Charging: 'USB-C or wireless case' },
+  },
+  {
+    id: 'kestrel-wire', name: 'Kestrel Wire', category: 'earbuds',
+    priceCents: 2900, warrantyMonths: 12,
+    description: 'Wired earphones with an in-line microphone and button.',
+    specs: { Connection: '3.5 mm', Cable: '1.2 m', Controls: 'Play, pause and calls' },
+  },
+  {
+    id: 'kestrel-loop', name: 'Kestrel Loop', category: 'earbuds',
+    priceCents: 5900, warrantyMonths: 12,
+    description: 'Wireless earphones joined by a neckband, so they are hard to lose.',
+    specs: { Battery: '14 hours', Connection: 'Bluetooth 5.2', Charging: 'USB-C' },
+  },
+  {
+    id: 'kestrel-mini', name: 'Kestrel Mini', category: 'portable-speakers',
+    priceCents: 4900, warrantyMonths: 24,
+    description: 'A palm-sized Bluetooth speaker that is louder than it looks.',
+    specs: { Battery: '10 hours', Connection: 'Bluetooth 5.3', 'Water resistance': 'IPX7' },
+  },
+  {
+    id: 'kestrel-trail', name: 'Kestrel Trail', category: 'portable-speakers',
+    priceCents: 8900, warrantyMonths: 24,
+    description: 'A rugged speaker for camping, with a carry loop.',
+    specs: { Battery: '20 hours', Connection: 'Bluetooth 5.3', 'Water resistance': 'IP67' },
+  },
+  {
+    id: 'kestrel-roam', name: 'Kestrel Roam', category: 'portable-speakers',
+    priceCents: 12900, warrantyMonths: 24,
+    description: 'A cylinder speaker with sound in every direction.',
+    specs: { Battery: '16 hours', Connection: 'Bluetooth 5.3, 3.5 mm', 'Water resistance': 'IPX5' },
+  },
+  {
+    id: 'kestrel-party', name: 'Kestrel Party', category: 'portable-speakers',
+    priceCents: 22900, warrantyMonths: 24,
+    description: 'A large portable speaker with a handle and deep bass.',
+    specs: { Battery: '12 hours', Connection: 'Bluetooth 5.3, 3.5 mm', Power: '80 W' },
+  },
+  {
+    id: 'kestrel-retro', name: 'Kestrel Retro', category: 'portable-speakers',
+    priceCents: 14900, warrantyMonths: 24,
+    description: 'A portable speaker with a vintage grille and real dials.',
+    specs: { Battery: '15 hours', Connection: 'Bluetooth 5.2, 3.5 mm', Controls: 'Volume, bass and treble dials' },
+  },
+  {
+    id: 'kestrel-shelf', name: 'Kestrel Shelf', category: 'home-speakers',
+    priceCents: 29900, warrantyMonths: 36,
+    description: 'A pair of powered bookshelf speakers for a living room or desk.',
+    specs: { Connection: 'Bluetooth, optical, RCA', Power: '2 x 50 W', Size: '29 x 18 x 22 cm each' },
+  },
+  {
+    id: 'kestrel-tower', name: 'Kestrel Tower', category: 'home-speakers',
+    priceCents: 69900, warrantyMonths: 36,
+    description: 'A pair of floor-standing speakers for larger rooms.',
+    specs: { Connection: 'Speaker wire', Power: 'Up to 150 W', Height: '98 cm' },
+  },
+  {
+    id: 'kestrel-monitor', name: 'Kestrel Monitor', category: 'home-speakers',
+    priceCents: 34900, warrantyMonths: 36,
+    description: 'A pair of powered studio monitors with an honest sound.',
+    specs: { Connection: 'XLR, 6.35 mm', Power: '2 x 70 W', Woofer: '13 cm' },
+  },
+  {
+    id: 'kestrel-desk', name: 'Kestrel Desk', category: 'home-speakers',
+    priceCents: 8900, warrantyMonths: 36,
+    description: 'Compact computer speakers powered over USB.',
+    specs: { Connection: 'USB, 3.5 mm', Power: '2 x 8 W', Controls: 'Volume knob' },
+  },
+  {
+    id: 'kestrel-home', name: 'Kestrel Home', category: 'home-speakers',
+    priceCents: 15900, warrantyMonths: 36,
+    description: 'A Wi-Fi speaker for the kitchen or bedroom.',
+    specs: { Connection: 'Wi-Fi, Bluetooth', Power: '30 W', Controls: 'Touch top' },
+  },
+  {
+    id: 'kestrel-cast', name: 'Kestrel Cast', category: 'microphones',
+    priceCents: 12900, warrantyMonths: 24,
+    description: 'A USB microphone for podcasts and calls, with a gain dial.',
+    specs: { Connection: 'USB-C', Pattern: 'Cardioid', Controls: 'Gain dial, mute button' },
+  },
+  {
+    id: 'kestrel-clip', name: 'Kestrel Clip', category: 'microphones',
+    priceCents: 5900, warrantyMonths: 24,
+    description: 'A clip-on microphone for interviews and video.',
+    specs: { Connection: '3.5 mm', Pattern: 'Omnidirectional', Cable: '2 m' },
+  },
+  {
+    id: 'kestrel-vocal', name: 'Kestrel Vocal', category: 'microphones',
+    priceCents: 9900, warrantyMonths: 24,
+    description: 'A handheld microphone for singing and speech on stage.',
+    specs: { Connection: 'XLR', Pattern: 'Cardioid', Type: 'Dynamic' },
+  },
+  {
+    id: 'kestrel-condenser', name: 'Kestrel Condenser', category: 'microphones',
+    priceCents: 21900, warrantyMonths: 24,
+    description: 'A large condenser microphone for detailed studio vocals.',
+    specs: { Connection: 'XLR', Pattern: 'Cardioid', Power: '48 V phantom power' },
+  },
+  {
+    id: 'kestrel-broadcast', name: 'Kestrel Broadcast', category: 'microphones',
+    priceCents: 18900, warrantyMonths: 24,
+    description: 'A broadcast microphone on a desk arm, for streaming and radio.',
+    specs: { Connection: 'XLR and USB-C', Pattern: 'Cardioid', Type: 'Dynamic' },
+  },
+  {
+    id: 'usb-c-cable', name: 'USB-C Charging Cable', category: 'accessories',
+    priceCents: 1200, warrantyMonths: 6,
+    description: 'A braided charging cable for every Kestrel product with USB-C.',
+    specs: { Length: '1.5 m', Connectors: 'USB-A to USB-C' },
+  },
+  {
+    id: 'audio-cable', name: '3.5 mm Audio Cable', category: 'accessories',
+    priceCents: 1500, warrantyMonths: 6,
+    description: 'A replacement audio cable for wired listening.',
+    specs: { Length: '1.5 m', Connectors: '3.5 mm to 3.5 mm' },
+  },
+  {
+    id: 'headphone-stand', name: 'Headphone Stand', category: 'accessories',
+    priceCents: 3500, warrantyMonths: 6,
+    description: 'A weighted stand that keeps headphones off the desk.',
+    specs: { Height: '27 cm', Fits: 'All Kestrel headphones' },
+  },
+  {
+    id: 'travel-case', name: 'Travel Case', category: 'accessories',
+    priceCents: 2900, warrantyMonths: 6,
+    description: 'A hard case for folding headphones and their cables.',
+    specs: { Size: '21 x 18 x 8 cm', Fits: 'Kestrel One, Lite and Arena' },
+  },
+  {
+    id: 'ear-cushions', name: 'Replacement Ear Cushions', category: 'accessories',
+    priceCents: 2500, warrantyMonths: 6,
+    description: 'A pair of soft cushions, pressed on without tools.',
+    specs: { Fits: 'Kestrel One and Studio', Material: 'Memory foam' },
+  },
+];

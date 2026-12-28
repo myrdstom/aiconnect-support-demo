@@ -30,6 +30,9 @@ npm run dev
 
 The site is at http://localhost:5173 and the backend at http://localhost:3001.
 
+The backend creates and fills its own database in `backend/.data`. `npm run db:reset -w backend` puts it back to its
+starting point; stop the backend first.
+
 `npm run lint`, `npm run typecheck`, `npm test` and `npm run build` are the checks each pull request runs.
 
 ## Design
