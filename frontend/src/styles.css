@@ -30,6 +30,12 @@ nav { display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: center; }
 nav a { padding: 6px 0; color: var(--ink); text-decoration: none; border-bottom: 2px solid transparent; }
 nav a.active:not(.brand) { border-color: var(--accent); }
 nav .brand { font-weight: 700; font-size: 1.125rem; margin-right: auto; }
+.account { display: flex; align-items: center; color: var(--muted); }
+.account .quiet { padding: 4px 12px; }
+.account [role=status]:not(:empty) { padding: 5px 12px 5px 0; }
+.account [role=status]:focus { outline: none; }
+/* With nothing to show it takes no room, and stays in the page so its next message is read out. */
+.account:not(:has(> :not(:empty))) { position: absolute; }
 nav, main, footer { max-width: 1120px; margin: 0 auto; padding: 12px 24px; }
 main { display: grid; gap: 32px; padding-top: 32px; }
 main > a { justify-self: start; }
@@ -134,6 +140,14 @@ tr:last-child td { border-bottom: 0; }
 .guide > a { justify-self: start; }
 .guide ol { margin: 0; padding-left: 24px; display: grid; gap: 8px; }
 
+/* Too narrow for one line: the account stays beside the name, and the links go under them. */
+@container (max-width: 560px) {
+  nav:has(.account > :not(:empty)) {
+    .account { order: 1; }
+    &::after { content: ''; order: 2; flex-basis: 100%; }
+    a:not(.brand) { order: 3; }
+  }
+}
 @container (max-width: 700px) {
   nav, main, footer { padding-left: 16px; padding-right: 16px; }
   nav { gap: 4px 16px; }

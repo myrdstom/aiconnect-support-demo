@@ -6,6 +6,7 @@ import { App } from './App.tsx';
 import { MAYA, PRODUCT, fakeBackend } from './testBackend.ts';
 
 const ask = vi.hoisted(() => vi.fn());
+vi.mock('@tensorpass/aiconnect-react', () => ({ useAiConnect: () => ({ state: { status: 'noWallet' } }) }));
 vi.mock('./chat/SupportChat.tsx', async () => {
   const { useImperativeHandle } = await import('react');
   return {
@@ -82,7 +83,7 @@ test('the visitor\'s cases are listed', async () => {
 
 test('a page says it is loading, and then that the backend did not answer', async () => {
   open('/products', {});
-  expect(screen.getByRole('status').textContent).toContain('Loading');
+  expect(within(screen.getByRole('main')).getByRole('status').textContent).toContain('Loading');
   expect((await screen.findByRole('alert')).textContent).toContain('could not be loaded');
 });
 

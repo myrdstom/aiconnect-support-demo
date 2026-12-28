@@ -11,6 +11,7 @@ import { ProductPage } from './pages/ProductPage.tsx';
 import { ProductsPage } from './pages/ProductsPage.tsx';
 import { SupportPage } from './pages/SupportPage.tsx';
 import { HelpStep } from './HelpStep.tsx';
+import { SignOut } from './SignOut.tsx';
 import { SupportContext } from './support.ts';
 import type { HelpItem } from './support.ts';
 
@@ -80,6 +81,7 @@ export function App() {
             <NavLink to="/" end>Support</NavLink>
             <NavLink to="/products">Products</NavLink>
             <NavLink to="/guides">Guides</NavLink>
+            <SignOut />
           </nav>
         </header>
         <Pages />
