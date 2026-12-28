@@ -72,6 +72,23 @@ section, .cards { display: grid; gap: 12px; align-content: start; }
 .action dl { margin-top: 8px; display: grid; gap: 6px; }
 .action dt { font-size: 0.875rem; }
 
+/* Long tables and results scroll inside their own box, so the page never scrolls sideways. */
+.calls { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.call { border-left: 4px solid #2b7a4b; min-width: 0; }
+.call.running { border-left-color: #7c8494; }
+.call.failed { border-left-color: #b3261e; }
+.call > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
+.call pre { margin: 0; padding: 12px; max-height: 260px; overflow: auto; background: var(--ground); border-radius: 8px;
+  font-size: 0.8125rem; }
+.table { overflow-x: auto; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+th, td { padding: 10px 16px; text-align: left; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: 0; }
+.pager { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.pager button { padding: 8px 14px; border: 1px solid #7c8494; border-radius: 8px; background: #fff; color: var(--ink);
+  font: inherit; cursor: pointer; }
+.pager button:disabled { opacity: 0.5; cursor: default; }
+
 .guide { max-width: 70ch; display: grid; gap: 24px; }
 .guide > a { justify-self: start; }
 .guide ol { margin: 0; padding-left: 24px; display: grid; gap: 8px; }
