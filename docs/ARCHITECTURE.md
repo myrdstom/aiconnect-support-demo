@@ -21,7 +21,7 @@ flowchart LR
         UI[Support portal and chat]
         SDK[AI Connect<br/>conversation loop, guards, approval]
         W[AI Wallet]
-        DEV[Developer panel]
+        DEV[Developer view]
     end
     subgraph Netlify
         STATIC[React app files]
@@ -64,8 +64,8 @@ backend still calls no model. It sees the arguments of each tool call, and never
 | --- | --- | --- |
 | Support portal | Frontend | Product catalogue, product pages, guides, and the chosen sample customer's orders |
 | Chat | Frontend | AI Connect's React panel with our instructions, approval rules, product cards and case cards |
-| Developer panel | Frontend | Each tool call with its input, result, error and duration, recorded by a wrapper around AI Connect's MCP client |
-| Data tab | Frontend | Read-only view of the sample orders and the visitor's own cases |
+| Developer view | Frontend | Each tool call with its input, result, error and duration, recorded by a wrapper around AI Connect's MCP client |
+| Data tables | Frontend | Read-only view of the sample orders and the visitor's own cases |
 | MCP server | Backend | Tools for the model: validates input, limits requests, returns a clear result or error |
 | REST API | Backend | Read-only data for the pages |
 | Business rules | Backend | Plain functions for warranty and replacement eligibility, with no AI, HTTP or database code |
@@ -143,7 +143,7 @@ tokens, which the server can verify.
 | No matching guide | Says so and offers a ticket, without inventing steps |
 | Not eligible | Gives the server's reason and offers a ticket |
 | Customer declines | Nothing runs, and the assistant does not ask again unless told to |
-| Tool error or timeout | Clear error in the chat and developer panel; actions are never retried automatically |
+| Tool error or timeout | Clear error in the chat and developer view; actions are never retried automatically |
 | Same action sent twice | Same case number returned (section 8) |
 
 ## 8. Data
@@ -222,7 +222,7 @@ backend/
 frontend/
   src/pages/      catalogue, product, guides, orders
   src/chat/       AI Connect setup, cards, approval, traced tool source
-  src/devtools/   developer panel and Data tab
+  src/devtools/   developer view: tool calls and data
   public/products/  photos
 e2e/              browser tests with scripted model replies
 docs/             architecture, photo credits

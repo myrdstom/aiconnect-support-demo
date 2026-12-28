@@ -50,7 +50,7 @@ export function ProductPage() {
       {guides.length > 0 ? (
         <section>
           <h2>Guides for this product</h2>
-          <GuideList guides={guides} />
+          <GuideList guides={guides} heading="h3" />
         </section>
       ) : null}
     </>

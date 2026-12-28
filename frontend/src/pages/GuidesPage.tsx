@@ -9,7 +9,7 @@ export function GuidesPage() {
     <>
       <title>Help guides | Kestrel Audio Support</title>
       <h1>Help guides</h1>
-      {data ? <GuideList guides={data.guides} /> : <LoadState what="guides" error={error} />}
+      {data ? <GuideList guides={data.guides} heading="h2" /> : <LoadState what="guides" error={error} />}
     </>
   );
 }

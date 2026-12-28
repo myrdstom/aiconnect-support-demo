@@ -7,7 +7,7 @@ once they approve it.
 Answers run on the visitor's own AI account through [AI Connect](https://github.com/tensorpass/aiconnect). The site
 supplies the tools and the business rules, and holds no AI provider key.
 
-**Status:** being built, one issue at a time.
+**Status:** works on your own computer. Not deployed yet.
 
 **Stack:** React and Vite on Netlify; Node.js, Express and Postgres on Railway; TypeScript throughout.
 
@@ -17,7 +17,7 @@ supplies the tools and the business rules, and holds no AI provider key.
 - Rules enforced by the server, whatever the model says.
 - Customer approval before any action.
 - The same tools working with OpenAI and Claude models.
-- A developer panel showing each tool call, its result and how long it took.
+- A developer view showing each tool call, its result and how long it took.
 
 ## Run it
 
@@ -40,10 +40,13 @@ and Diego's were already replaced.
 The backend creates and fills its own database in `backend/.data`. `npm run db:reset -w backend` puts it back to its
 starting point; stop the backend first.
 
-`npm run lint`, `npm run typecheck`, `npm test` and `npm run build` are the checks each pull request runs.
+`npm run lint`, `npm run typecheck`, `npm test`, `npm run test:browser` and `npm run build` are the checks each pull
+request runs. The browser tests use a scripted model, so they need no AI account; run
+`npx playwright install chromium` once before them.
 
 ## Design
 
-Read [the architecture](docs/ARCHITECTURE.md) for the design and the reasons behind it.
+Read [the architecture](docs/ARCHITECTURE.md) for the design and the reasons behind it, and
+[the findings](docs/AI_CONNECT_FINDINGS.md) for the AI Connect bug met on the way.
 
 All customers, orders and products are fictional. Nothing is shipped, charged or sent.
