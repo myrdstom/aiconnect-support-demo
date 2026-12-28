@@ -34,6 +34,10 @@ test('the chat and its approval card have no accessibility problem', async ({ pa
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await page.getByRole('button', { name: 'Get help with Kestrel One' }).click();
+  await expect(page.getByRole('button', { name: 'It will not charge' })).toBeVisible();
+  const step = await new AxeBuilder({ page }).analyze();
+  expect(step.violations.map(({ id, nodes }) => `${id}: ${nodes[0]?.html}`)).toEqual([]);
+  await page.getByRole('button', { name: 'It will not charge' }).click();
   await expect(page.getByRole('button', { name: 'Approve', exact: true })).toBeEnabled();
   const { violations } = await new AxeBuilder({ page }).disableRules(CHAT_HEADER_RULES).analyze();
   expect(violations.map(({ id, nodes }) => `${id}: ${nodes[0]?.html}`)).toEqual([]);
@@ -56,9 +60,40 @@ test('a phone visitor can open a ticket with the keyboard alone', async ({ page 
   };
   await tabTo('Get help with Kestrel One');
   await page.keyboard.press('Enter');
+  await tabTo('It will not charge');
+  await page.keyboard.press('Enter');
   await tabTo('Approve');
   await page.keyboard.press('Enter');
   await expect(page.getByText('We will call you.')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.locator('main .case')).toContainText([/TKT-/]);
 });
+
+for (const width of [1440, 1280, 1024, 768]) {
+  test(`at ${width} pixels wide, opening the assistant covers nothing on the page`, async ({ page }) => {
+    await scriptModel(page, ['Try another cable.']);
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/');
+    const covered = async (panel: string) => {
+      // The page and the panel take about a quarter of a second to settle.
+      await page.waitForTimeout(500);
+      const edge = (await page.getByRole('dialog', { name: panel }).boundingBox())!.x;
+      return page.locator('header a, main .card, main .button, footer a').evaluateAll((items, left) => (
+        items.filter((item) => item.getBoundingClientRect().right > left).map((item) => item.textContent)
+      ), edge);
+    };
+    await page.getByRole('button', { name: 'Get help with Kestrel One' }).click();
+    expect(await covered('What is wrong with it?')).toEqual([]);
+    await page.getByRole('button', { name: 'It will not charge' }).click();
+    await expect(page.getByText('Try another cable.')).toBeVisible();
+    expect(await covered('Support assistant')).toEqual([]);
+    // From one to the other, the panel stays where it is.
+    const edge = page.viewportSize()!.width - (await page.getByRole('dialog').boundingBox())!.width;
+    await page.getByRole('button', { name: 'Get help with Kestrel Mini' }).click();
+    expect((await page.getByRole('dialog', { name: 'What is wrong with it?' }).boundingBox())!.x).toBe(edge);
+    await page.getByRole('button', { name: 'It will not charge' }).click();
+    expect((await page.getByRole('dialog', { name: 'Support assistant' }).boundingBox())!.x).toBe(edge);
+    await page.getByRole('button', { name: 'Close', exact: true }).click();
+    await expect(page.locator('.page')).toHaveCSS('padding-right', '0px');
+  });
+}

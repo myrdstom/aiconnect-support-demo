@@ -44,7 +44,7 @@ export function ProductPage() {
               </div>
             ))}
           </dl>
-          <HelpButton name={product.name} />
+          <HelpButton item={{ id: product.id, name: product.name }} />
         </div>
       </div>
       {guides.length > 0 ? (

@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router';
 import { afterEach, expect, test, vi } from 'vitest';
@@ -9,8 +9,13 @@ const ask = vi.hoisted(() => vi.fn());
 vi.mock('./chat/SupportChat.tsx', async () => {
   const { useImperativeHandle } = await import('react');
   return {
-    SupportChat: ({ ref }: { ref: React.Ref<unknown> }) => {
-      useImperativeHandle(ref, () => ({ ask }));
+    SupportChat: ({ ref, onOpenChange }: { ref: React.Ref<unknown>; onOpenChange: (open: boolean) => void }) => {
+      useImperativeHandle(ref, () => ({
+        ask: (question: string) => {
+          onOpenChange(true);
+          ask(question);
+        },
+      }));
       return <p>chat</p>;
     },
   };
@@ -31,12 +36,42 @@ const open = (path: string, answers: Record<string, unknown>) => {
 };
 const names = () => screen.queryAllByRole('listitem').map((item) => item.querySelector('strong')?.textContent);
 
-test('get help asks the assistant about that item, with the order it needs', async () => {
-  const fetcher = open('/', HOME);
+const ONE = { '/api/products/kestrel-one': { product: PRODUCT, guides: [
+  { slug: 'charging', title: 'Fix charging problems', summary: 'What to try.' },
+  { slug: 'warranty', title: 'Warranty', summary: 'How it works.' },
+] } };
+const ORDER = 'My order number is KA-1001 and my email is maya.chen@example.com.';
+
+test('get help asks what is wrong first, and sends nothing until the visitor says', async () => {
+  const fetcher = open('/', { ...HOME, ...ONE });
   await userEvent.click(await screen.findByRole('button', { name: 'Get help with Kestrel One' }));
-  expect(ask).toHaveBeenCalledWith(
-    'I need help with my Kestrel One. My order number is KA-1001 and my email is maya.chen@example.com.');
+  const step = within(screen.getByRole('dialog', { name: 'What is wrong with it?' }));
+  expect(step.getByText('Order KA-1001')).toBeDefined();
+  expect(ask).not.toHaveBeenCalled();
+  await userEvent.click(await step.findByRole('button', { name: 'It will not charge' }));
+  expect(ask).toHaveBeenCalledExactlyOnceWith(`My Kestrel One has a problem. It will not charge. ${ORDER}`);
+  expect(screen.queryByRole('dialog')).toBeNull();
   expect(new Headers(fetcher.mock.calls[0]![1]?.headers).get('X-Demo-Session')).toMatch(/^[0-9a-f-]{36}$/);
+});
+
+test('the choices come from the product\'s guides, and the visitor can write their own', async () => {
+  open('/', { ...HOME, ...ONE });
+  await userEvent.click(await screen.findByRole('button', { name: 'Get help with Kestrel One' }));
+  const step = within(screen.getByRole('dialog'));
+  await step.findByRole('button', { name: 'It will not charge' });
+  expect(within(step.getByRole('list')).getAllByRole('button')).toHaveLength(1);
+  await userEvent.type(step.getByRole('textbox', { name: 'Or describe it' }), '  The hinge snapped  {Enter}');
+  expect(ask).toHaveBeenCalledExactlyOnceWith(`My Kestrel One has a problem. The hinge snapped. ${ORDER}`);
+});
+
+test('leaving the step with Escape sends nothing and gives the focus back', async () => {
+  open('/', HOME);
+  const button = await screen.findByRole('button', { name: 'Get help with Kestrel One' });
+  await userEvent.click(button);
+  await userEvent.keyboard('{Escape}');
+  expect(screen.queryByRole('dialog')).toBeNull();
+  expect(ask).not.toHaveBeenCalled();
+  expect(document.activeElement).toBe(button);
 });
 
 test('the visitor\'s cases are listed', async () => {
@@ -70,7 +105,8 @@ test('a product page shows its photo, warranty and guides, and asks about it', a
   expect(screen.getByText('2 years')).toBeDefined();
   expect(screen.getByRole('link', { name: 'Fix charging problems' }).getAttribute('href')).toBe('/guides/charging');
   await userEvent.click(screen.getByRole('button', { name: 'Get help with Kestrel One' }));
-  expect(ask).toHaveBeenCalledWith('I need help with my Kestrel One.');
+  await userEvent.click(await screen.findByRole('button', { name: 'It will not charge' }));
+  expect(ask).toHaveBeenCalledWith('My Kestrel One has a problem. It will not charge.');
 });
 
 test('a guide shows its steps as a list', async () => {
