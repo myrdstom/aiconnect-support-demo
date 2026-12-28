@@ -16,7 +16,7 @@ body { margin: 0; }
 h1, h2, h3, p, dl { margin: 0; }
 h1 { font-size: 2rem; line-height: 1.2; }
 h2 { font-size: 1.25rem; }
-h3 { font-size: 1rem; }
+h3, .card h2 { font-size: 1rem; }
 small { display: block; color: var(--muted); font-size: 0.875rem; overflow-wrap: anywhere; }
 a { color: var(--accent); }
 :focus-visible { outline: 3px solid #1d5fd1; outline-offset: 2px; }
