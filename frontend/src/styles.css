@@ -59,9 +59,8 @@ footer { color: var(--muted); font-size: 0.875rem; padding: 32px 24px 96px; }
 .quiet:hover { background: var(--ground); }
 @keyframes beside-in { from { transform: translateX(100%); } }
 
-/* AI Connect fades the second line of each choice, which leaves it too little contrast. */
-.aic-choice .aic-choice-name small { color: var(--muted); opacity: 1; }
-.aic-choice[data-primary] .aic-choice-name small { color: inherit; }
+/* Our grey for small text reaches into AI Connect's window, where that text is faded too and gets hard to read. */
+.aic-choice .aic-choice-name small { color: inherit; opacity: 1; }
 
 /* The page lays itself out by the room it has left, not by the width of the window. */
 .page { container-type: inline-size; }
