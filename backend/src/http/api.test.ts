@@ -1,9 +1,9 @@
 import request from 'supertest';
 import { afterAll, beforeAll, beforeEach, expect, test } from 'vitest';
-import { openDatabase } from '../db/database.ts';
 import type { DatabaseConnection } from '../db/database.ts';
 import { cases } from '../db/schema.ts';
 import { seedDatabase } from '../db/seed/seed.ts';
+import { openTestDatabase } from '../db/testDatabase.ts';
 import { loadGuides } from '../guides/guides.ts';
 import { createSupportDesk } from '../support/supportDesk.ts';
 import type { SupportDesk } from '../support/supportDesk.ts';
@@ -17,7 +17,7 @@ let connection: DatabaseConnection;
 let desk: SupportDesk;
 
 beforeAll(async () => {
-  connection = await openDatabase({});
+  connection = await openTestDatabase();
   await seedDatabase(connection.db, TODAY);
   desk = createSupportDesk(connection.db, () => TODAY);
 });

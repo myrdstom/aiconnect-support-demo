@@ -1,9 +1,9 @@
 import { eq, sql } from 'drizzle-orm';
 import { afterAll, beforeAll, expect, test } from 'vitest';
 import { warrantyEndsOn } from '../../domain/warranty.ts';
-import { openDatabase } from '../database.ts';
 import type { DatabaseConnection } from '../database.ts';
 import { cases, customers, orderItems, orders, products } from '../schema.ts';
+import { openTestDatabase } from '../testDatabase.ts';
 import background from './background.json' with { type: 'json' };
 import { generateBackground } from './generateBackground.ts';
 import { PRODUCTS } from './products.ts';
@@ -14,7 +14,7 @@ const TODAY = '2026-12-28';
 let connection: DatabaseConnection;
 
 beforeAll(async () => {
-  connection = await openDatabase({});
+  connection = await openTestDatabase();
   await seedDatabase(connection.db, TODAY);
 });
 afterAll(() => connection.close());

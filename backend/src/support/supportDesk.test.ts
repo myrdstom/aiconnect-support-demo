@@ -1,9 +1,9 @@
 import { afterAll, beforeAll, beforeEach, expect, test } from 'vitest';
 import { eq } from 'drizzle-orm';
-import { openDatabase } from '../db/database.ts';
 import type { DatabaseConnection } from '../db/database.ts';
 import { cases } from '../db/schema.ts';
 import { seedDatabase } from '../db/seed/seed.ts';
+import { openTestDatabase } from '../db/testDatabase.ts';
 import { createSupportDesk } from './supportDesk.ts';
 import type { SupportDesk } from './supportDesk.ts';
 
@@ -17,7 +17,7 @@ let connection: DatabaseConnection;
 let desk: SupportDesk;
 
 beforeAll(async () => {
-  connection = await openDatabase({});
+  connection = await openTestDatabase();
   await seedDatabase(connection.db, TODAY);
   desk = createSupportDesk(connection.db, () => TODAY);
 });
