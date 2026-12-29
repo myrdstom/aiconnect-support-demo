@@ -53,3 +53,19 @@ test('the security policy blocks nothing while an AI is chosen', async ({ page }
   await expect(page.getByText('Try another cable.')).toBeVisible();
   expect(await blocked(page)).toEqual([]);
 });
+
+test('each photo is downloaded near the size it is shown', async ({ page }) => {
+  const sizesOn = async (path: string) => {
+    await page.goto(path);
+    await expect(page.locator('main img').first()).toBeVisible();
+    await expect.poll(() => page.locator('main img').first()
+      .evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+    const files = await page.locator('main img').evaluateAll((images) => (
+      images.map((image) => (image as HTMLImageElement).currentSrc.match(/(-\d+)?\.webp$/)?.[0])
+    ));
+    return [...new Set(files.filter(Boolean))];
+  };
+  expect(await sizesOn('/')).toEqual(['-160.webp']);
+  expect(await sizesOn('/products')).toEqual(['-400.webp']);
+  expect(await sizesOn('/products/kestrel-one')).toEqual(['.webp']);
+});

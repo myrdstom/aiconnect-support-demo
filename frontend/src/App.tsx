@@ -88,7 +88,7 @@ export function App() {
         <Pages />
         <footer>
           A demo for a fictional brand. Use the sample details only: nothing here is sold, shipped or sent.{' '}
-          <a href="/products/credits.txt">Photo credits</a>{' '}
+          <a href="/photos/credits.txt">Photo credits</a>{' '}
           <Link to="/developer">Developer view</Link>
         </footer>
       </div>

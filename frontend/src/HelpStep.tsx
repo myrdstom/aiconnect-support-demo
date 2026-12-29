@@ -80,7 +80,7 @@ export function HelpStep({ item, inPlace, onAsk, onClose }: HelpStepProps) {
   return (
     <section className={inPlace ? 'help-step in-place' : 'help-step'} role="dialog" aria-labelledby={headingId}>
       <div className="help-item">
-        <ProductPhoto id={item.id} />
+        <ProductPhoto id={item.id} shown="thumbnail" />
         <span>
           <strong>{item.name}</strong>
           {item.order ? <small>Order {item.order.number}</small> : null}

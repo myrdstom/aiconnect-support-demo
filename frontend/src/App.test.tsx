@@ -104,7 +104,7 @@ test('a product page shows its photo, warranty and guides, and asks about it', a
     product: PRODUCT, guides: [{ slug: 'charging', title: 'Fix charging problems', summary: 'What to try.' }],
   } });
   expect(await screen.findByRole('heading', { level: 1, name: 'Kestrel One' })).toBeDefined();
-  expect(screen.getByRole('img', { name: 'Kestrel One' }).getAttribute('src')).toBe('/products/kestrel-one.webp');
+  expect(screen.getByRole('img', { name: 'Kestrel One' }).getAttribute('src')).toBe('/photos/kestrel-one.webp');
   expect(screen.getByText('2 years')).toBeDefined();
   expect(screen.getByRole('link', { name: 'Fix charging problems' }).getAttribute('href')).toBe('/guides/charging');
   await userEvent.click(screen.getByRole('button', { name: 'Get help with Kestrel One' }));

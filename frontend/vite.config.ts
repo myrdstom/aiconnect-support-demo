@@ -12,11 +12,20 @@ const writeHeaders = (headers: Record<string, string>): Plugin => ({
   },
 });
 
+// The browser connects to the backend while it still loads the page's code, so the first answer comes sooner.
+const connectEarly = (backend: string): Plugin => ({
+  name: 'connect-early',
+  transformIndexHtml: () => [
+    { tag: 'link', attrs: { rel: 'preconnect', href: backend, crossorigin: '' }, injectTo: 'head-prepend' },
+  ],
+});
+
 export default defineConfig(({ mode }) => {
   const settings = loadEnv(mode, import.meta.dirname, 'VITE_');
-  const headers = securityHeaders(backendOrigin({ NETLIFY: process.env.NETLIFY, ...settings }));
+  const backend = backendOrigin({ NETLIFY: process.env.NETLIFY, ...settings });
+  const headers = securityHeaders(backend);
   return {
-    plugins: [react(), writeHeaders(headers)],
+    plugins: [react(), writeHeaders(headers), connectEarly(backend)],
     server: { port: 5173, strictPort: true },
     // The built site on this computer gets the headers its host will send.
     preview: { strictPort: true, headers },

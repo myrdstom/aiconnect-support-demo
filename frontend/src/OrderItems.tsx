@@ -15,7 +15,7 @@ export function OrderItems({ items, helpFor }: { items: OrderItem[]; helpFor?: {
     <ul className="items">
       {items.map((item) => (
         <li key={item.productId}>
-          <ProductPhoto id={item.productId} />
+          <ProductPhoto id={item.productId} shown="thumbnail" />
           <span>
             <strong>{item.name}</strong>
             <small>{warrantyOf(item)}</small>

@@ -223,7 +223,7 @@ frontend/
   src/pages/      catalogue, product, guides, orders
   src/chat/       AI Connect setup, cards, approval, traced tool source
   src/devtools/   developer view: tool calls and data
-  public/products/  photos
+  public/photos/    photos, each in three sizes
 e2e/              browser tests with scripted model replies
 docs/             architecture, photo credits
 ```

@@ -31,7 +31,7 @@ export function ProductPage() {
       <title>{`${product.name} | Kestrel Audio Support`}</title>
       <Link to="/products">All products</Link>
       <div className="product">
-        <ProductPhoto id={product.id} name={product.name} />
+        <ProductPhoto id={product.id} name={product.name} shown="page" />
         <div className="details">
           <h1>{product.name}</h1>
           <p>{product.description}</p>
