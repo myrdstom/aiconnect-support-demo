@@ -17,7 +17,8 @@ export default defineConfig({
       },
     },
     {
-      command: `npm run dev -w frontend -- --port ${new URL(SITE).port}`,
+      // The built site with the headers its host sends, so a header that breaks the chat fails here.
+      command: `npm run build -w frontend && npm run preview -w frontend -- --port ${new URL(SITE).port}`,
       url: SITE,
       env: { VITE_BACKEND_URL: BACKEND, VITE_TENSORPASS_SITE_KEY: 'tpk_browserTestsOfTheDemo00' },
     },
