@@ -1,0 +1,15 @@
+# How Netlify builds and serves the site. docs/DEPLOYMENT.md has the settings that are kept in Netlify itself.
+# The build writes the security headers to frontend/dist/_headers.
+
+[build]
+  command = "npm run build"
+  publish = "frontend/dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# Pages are drawn in the browser, so every address that is not a file gets the same document.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
