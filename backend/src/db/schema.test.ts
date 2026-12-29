@@ -1,8 +1,8 @@
 import { afterAll, beforeAll, beforeEach, expect, test } from 'vitest';
-import { openDatabase } from './database.ts';
 import type { DatabaseConnection } from './database.ts';
 import { cases, orderItems } from './schema.ts';
 import { seedDatabase } from './seed/seed.ts';
+import { openTestDatabase } from './testDatabase.ts';
 
 const SESSION = '11111111-1111-4111-8111-111111111111';
 const OTHER_SESSION = '22222222-2222-4222-8222-222222222222';
@@ -10,7 +10,7 @@ let connection: DatabaseConnection;
 let itemId: number;
 
 beforeAll(async () => {
-  connection = await openDatabase({});
+  connection = await openTestDatabase();
   await seedDatabase(connection.db, '2026-12-28');
   itemId = (await connection.db.select().from(orderItems).limit(1))[0]!.id;
 });

@@ -44,6 +44,10 @@ starting point; stop the backend first.
 request runs. The browser tests use a scripted model, so they need no AI account; run
 `npx playwright install chromium` once before them.
 
+The backend's tests run on a Postgres inside the test process. To run them on a real server too, as CI does, set
+`TEST_DATABASE_URL` to its address before `npm test -w backend`. Each test file makes a database of its own there and
+removes it.
+
 ## Design
 
 Read [the architecture](docs/ARCHITECTURE.md) for the design and the reasons behind it, and

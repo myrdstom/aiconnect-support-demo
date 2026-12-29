@@ -6,10 +6,10 @@ import { McpToolSource, isToolError } from '@tensorpass/aiconnect';
 import { IDEMPOTENCY_KEY_META } from '@tensorpass/aiconnect/approval-token';
 import request from 'supertest';
 import { afterAll, beforeAll, beforeEach, expect, test } from 'vitest';
-import { openDatabase } from '../db/database.ts';
 import type { DatabaseConnection } from '../db/database.ts';
 import { cases } from '../db/schema.ts';
 import { seedDatabase } from '../db/seed/seed.ts';
+import { openTestDatabase } from '../db/testDatabase.ts';
 import { loadGuides } from '../guides/guides.ts';
 import { createApp } from '../http/app.ts';
 import { createSupportDesk } from '../support/supportDesk.ts';
@@ -25,7 +25,7 @@ let url: string;
 let tools: McpToolSource;
 
 beforeAll(async () => {
-  connection = await openDatabase({});
+  connection = await openTestDatabase();
   await seedDatabase(connection.db, TODAY);
   const app = createApp({
     db: connection.db, desk: createSupportDesk(connection.db, () => TODAY), guides: loadGuides(), webOrigin: WEB,
