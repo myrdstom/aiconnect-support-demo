@@ -25,7 +25,7 @@ function ProductGrid({ products }: { products: Product[] }) {
       {products.map(({ id, name, priceCents }) => (
         <li key={id}>
           <Link to={`/products/${id}`} className="card">
-            <ProductPhoto id={id} />
+            <ProductPhoto id={id} shown="card" />
             <strong>{name}</strong>
             <small>{price(priceCents)}</small>
           </Link>

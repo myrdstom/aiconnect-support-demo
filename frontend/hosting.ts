@@ -37,7 +37,16 @@ export function securityHeaders(backend: string): Record<string, string> {
   };
 }
 
-/** The headers in the format of Netlify's `_headers` file. */
+// How long browsers keep files without asking again. A built file's name changes with its content, so it can stay for a
+// year. A photo's name does not, so a changed photo takes up to a week to reach a visitor who has the old one.
+const KEPT = {
+  '/photos/*': { 'Cache-Control': 'public, max-age=604800' },
+  '/assets/*': { 'Cache-Control': 'public, max-age=31536000, immutable' },
+};
+
+/** The headers of every page, and of the files browsers keep, in the format of Netlify's `_headers` file. */
 export function headersFile(headers: Record<string, string>): string {
-  return ['/*', ...Object.entries(headers).map(([name, value]) => `  ${name}: ${value}`), ''].join('\n');
+  return Object.entries({ '/*': headers, ...KEPT })
+    .map(([path, own]) => [path, ...Object.entries(own).map(([name, value]) => `  ${name}: ${value}`), ''].join('\n'))
+    .join('\n');
 }
