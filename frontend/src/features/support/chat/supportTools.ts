@@ -1,9 +1,9 @@
 // The backend's MCP tools, as the chat calls them.
 
 import { McpToolSource } from '@tensorpass/aiconnect';
-import { BACKEND_URL, backendFetch } from '../backend.ts';
-import { recordCall } from '../devtools/recordCall.ts';
-import type { ReportCall } from '../devtools/recordCall.ts';
+import { BACKEND_URL, backendFetch } from '../../../services/backend.ts';
+import { recordCall } from '../../developer/recordCall.ts';
+import type { ReportCall } from '../../developer/recordCall.ts';
 
 const CREATES_CASE = new Set(['request_replacement', 'create_ticket']);
 

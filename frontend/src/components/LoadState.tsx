@@ -1,4 +1,4 @@
-import type { LoadError } from './backend.ts';
+import type { LoadError } from '../services/backend.ts';
 
 /** What stands in for content while it loads, or when it could not be loaded. */
 export function LoadState({ what, error }: { what: string; error?: LoadError }) {

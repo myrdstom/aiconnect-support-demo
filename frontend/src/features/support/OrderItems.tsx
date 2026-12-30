@@ -1,6 +1,6 @@
-import type { OrderItem } from './backend.ts';
+import type { OrderItem } from '../../services/backend.ts';
 import { HelpButton } from './HelpButton.tsx';
-import { ProductPhoto } from './ProductPhoto.tsx';
+import { ProductPhoto } from '../../components/ProductPhoto.tsx';
 
 function warrantyOf({ replaced, inWarranty, warrantyEndsOn }: OrderItem) {
   if (replaced) {

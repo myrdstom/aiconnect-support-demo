@@ -1,0 +1,14 @@
+/* Too narrow for one line: the account stays beside the name, and the links go under them. */
+@container (max-width: 560px) {
+  nav:has(.account > :not(:empty)) {
+    .account { order: 1; }
+    &::after { content: ''; order: 2; flex-basis: 100%; }
+    a:not(.brand) { order: 3; }
+  }
+}
+@container (max-width: 700px) {
+  nav, main, footer { padding-left: 16px; padding-right: 16px; }
+  nav { gap: 4px 16px; }
+  .product, .customers { grid-template-columns: minmax(0, 1fr); }
+  h1 { font-size: 1.625rem; }
+}

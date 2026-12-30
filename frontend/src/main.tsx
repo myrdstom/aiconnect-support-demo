@@ -1,14 +1,14 @@
-import './zodSettings.ts';
+import './lib/zodSettings.ts';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router';
 import { AiConnect } from '@tensorpass/aiconnect';
 import { AiConnectProvider } from '@tensorpass/aiconnect-react';
 import '@tensorpass/aiconnect-react/styles.css';
-import './styles.css';
+import './styles/index.css';
 import { App } from './App.tsx';
-import { CONNECT_MESSAGES } from './connectMessages.ts';
-import { openSignInAsTab } from './signInTab.ts';
+import { CONNECT_MESSAGES } from './features/support/connectMessages.ts';
+import { openSignInAsTab } from './features/support/signInTab.ts';
 
 openSignInAsTab();
 

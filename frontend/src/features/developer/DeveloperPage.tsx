@@ -1,5 +1,5 @@
 import { useAiConnect } from '@tensorpass/aiconnect-react';
-import { useSupport } from '../support.ts';
+import { useSupport } from '../support/support.ts';
 import { DataTables } from './DataTables.tsx';
 import type { ToolCallRecord } from './recordCall.ts';
 

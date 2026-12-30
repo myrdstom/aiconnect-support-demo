@@ -2,8 +2,8 @@ import { cleanup, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router';
 import { afterEach, expect, test, vi } from 'vitest';
-import { SupportContext } from '../support.ts';
-import { fakeBackend } from '../testBackend.ts';
+import { SupportContext } from '../support/support.ts';
+import { fakeBackend } from '../../services/testBackend.ts';
 import { DeveloperPage } from './DeveloperPage.tsx';
 import type { ToolCallRecord } from './recordCall.ts';
 

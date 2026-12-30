@@ -1,0 +1,21 @@
+:root {
+  --ink: #1d2433;
+  --muted: #5b6475;
+  --line: #dde1e8;
+  --ground: #f4f5f7;
+  --surface: #fff;
+  --outline: #7c8494;
+  --accent: #b4441c;
+  --on-accent: #fff;
+  --focus: #1d5fd1;
+  --success: #2b7a4b;
+  --danger: #b3261e;
+  --aic-accent: var(--accent);
+  --beside: clamp(320px, 34vw, 420px);
+  --aic-panel-width: var(--beside);
+  --move: 320ms cubic-bezier(0.4, 0, 0.2, 1);
+  color: var(--ink);
+  background: var(--ground);
+  font: 16px/1.5 system-ui, sans-serif;
+  color-scheme: light;
+}

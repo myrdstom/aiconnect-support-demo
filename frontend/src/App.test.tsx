@@ -3,13 +3,13 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router';
 import { afterEach, expect, test, vi } from 'vitest';
 import { App } from './App.tsx';
-import { MAYA, PRODUCT, fakeBackend } from './testBackend.ts';
+import { MAYA, PRODUCT, fakeBackend } from './services/testBackend.ts';
 
 const ask = vi.hoisted(() => vi.fn());
 vi.mock('@tensorpass/aiconnect-react', () => ({
   useAiConnect: () => ({ state: { status: 'connected', providerName: 'Claude' }, isPickerOpen: false }),
 }));
-vi.mock('./chat/SupportChat.tsx', async () => {
+vi.mock('./features/support/chat/SupportChat.tsx', async () => {
   const { useImperativeHandle } = await import('react');
   return {
     SupportChat: ({ ref, onOpenChange }: { ref: React.Ref<unknown>; onOpenChange: (open: boolean) => void }) => {

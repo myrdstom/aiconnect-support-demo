@@ -1,8 +1,8 @@
-import { useBackend } from '../backend.ts';
-import type { SampleCustomer, SupportCase } from '../backend.ts';
-import { LoadState } from '../LoadState.tsx';
-import { OrderItems } from '../OrderItems.tsx';
-import { useSupport } from '../support.ts';
+import { useBackend } from '../services/backend.ts';
+import type { SampleCustomer, SupportCase } from '../services/backend.ts';
+import { LoadState } from '../components/LoadState.tsx';
+import { OrderItems } from '../features/support/OrderItems.tsx';
+import { useSupport } from '../features/support/support.ts';
 
 function SampleCustomers() {
   const { data, error } = useBackend<{ customers: SampleCustomer[] }>('/api/sample-customers');

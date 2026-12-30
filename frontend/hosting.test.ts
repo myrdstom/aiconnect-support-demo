@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { expect, test } from 'vitest';
-import { backendOrigin, headersFile, securityHeaders } from '../hosting.ts';
+import { backendOrigin, headersFile, securityHeaders } from './hosting.ts';
 
 test('Netlify\'s build stops without a backend address it can use', () => {
   expect(() => backendOrigin({ NETLIFY: 'true' })).toThrow('VITE_BACKEND_URL');
