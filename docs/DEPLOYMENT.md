@@ -3,6 +3,8 @@
 The backend and its database run on Railway, and the site on Netlify. The site is public once it is there, even while
 this repository is private.
 
+Both publish the `main` branch, which only a release changes. Work is merged into `develop`.
+
 ## 1. Backend on Railway
 
 1. Create a project with a Postgres database, and a service from this repository. Leave its root directory empty, since
@@ -11,6 +13,7 @@ this repository is private.
 
    | Setting | Value |
    | --- | --- |
+   | Branch | `main` |
    | Start command | `npm run start -w backend` |
    | Health check path | `/health` |
    | Replicas | 1, since requests are counted in memory |
@@ -34,6 +37,7 @@ Request limits count visitors by the `X-Real-IP` header, which Railway writes it
 ## 2. Site on Netlify
 
 1. Create a site from this repository. `netlify.toml` already has the build command, the folder and the page rule.
+   Set the production branch to `main`, since Netlify may pick `develop`.
 2. Add its variables. Both are public, and end up in the page:
 
    | Variable | Value |
@@ -45,7 +49,14 @@ Request limits count visitors by the `X-Real-IP` header, which Railway writes it
 
 Netlify's previews of a pull request have addresses of their own, so the backend refuses them. Test changes locally.
 
-## 3. Check it
+## 3. Release
+
+Open the repository's **Actions** tab, choose **Release**, and run it on `develop`. Pick **patch** for fixes, **minor**
+for new features, or **major** for big or breaking changes. It repeats every check, moves `main` up to `develop` and
+records the next version, with notes listing the pull requests in it. The first release is `v1.0.0`. Railway and
+Netlify then publish `main`. Do this once before the first deployment too, so `main` is up to date.
+
+## 4. Check it
 
 1. `/health` on the backend answers `{"status":"ok"}`.
 2. A product page still opens after a reload.

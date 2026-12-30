@@ -52,6 +52,6 @@ removes it.
 
 Read [the architecture](docs/ARCHITECTURE.md) for the design and the reasons behind it, and
 [the findings](docs/AI_CONNECT_FINDINGS.md) for the AI Connect bug met on the way. To put it online, follow
-[the deployment steps](docs/DEPLOYMENT.md).
+[the deployment steps](docs/DEPLOYMENT.md). Pull requests go into `develop`, and `main` holds what has been released.
 
 All customers, orders and products are fictional. Nothing is shipped, charged or sent.
