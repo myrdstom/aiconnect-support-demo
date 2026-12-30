@@ -11,7 +11,7 @@ export default tseslint.config(
     rules: {
       eqeqeq: 'error',
       curly: 'error',
-      'max-len': ['error', { code: 120, ignoreUrls: true, ignoreStrings: true, ignoreTemplateLiterals: true }],
+      'max-len': ['error', { code: 120, ignoreUrls: true }],
     },
   },
 );

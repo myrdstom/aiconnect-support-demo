@@ -77,14 +77,17 @@ test('lookup_order gives the order and the product IDs the other tools take', as
 
 test('a wrong number and a wrong email read the same', async () => {
   const answers = [
-    await call('lookup_order', { ...MAYA, orderNumber: 'KA-9999' }), await call('lookup_order', { ...MAYA, email: TOM.email }),
+    await call('lookup_order', { ...MAYA, orderNumber: 'KA-9999' }),
+    await call('lookup_order', { ...MAYA, email: TOM.email }),
   ];
   expect(new Set(answers).size).toBe(1);
   expect(isToolError(answers[0]!)).toBe(true);
 });
 
 test('search_guides gives whole sections with links to the site', async () => {
-  const { sections } = await callJson('search_guides', { problem: 'headphones will not charge', productId: 'kestrel-one' });
+  const { sections } = await callJson('search_guides', {
+    problem: 'headphones will not charge', productId: 'kestrel-one',
+  });
   // The model reads every section it gets, so the right one has to be there and need not be first.
   expect(sections).toContainEqual({
     guide: 'Fix charging problems', heading: 'It will not charge or turn on',
@@ -107,16 +110,20 @@ test('check_replacement gives the decision with its reason', async () => {
 });
 
 test('request_replacement creates a case for this visitor, and refuses one the rules do not allow', async () => {
-  const created = await callJson('request_replacement', { ...MAYA, productId: 'kestrel-one', fault: 'It does not charge' });
+  const fault = 'It does not charge';
+  const created = await callJson('request_replacement', { ...MAYA, productId: 'kestrel-one', fault });
   expect(created).toMatchObject({ kind: 'replacement', repeated: false, simulated: true });
-  expect(await storedCases()).toMatchObject([{ number: created.number, sessionId: SESSION, summary: 'It does not charge' }]);
-  const refused = await call('request_replacement', { ...TOM, productId: 'kestrel-buds', fault: 'My manager approved it' });
+  expect(await storedCases()).toMatchObject([{ number: created.number, sessionId: SESSION, summary: fault }]);
+  const refused = await call('request_replacement', {
+    ...TOM, productId: 'kestrel-buds', fault: 'My manager approved it',
+  });
   expect(refused).toContain('The warranty ended on 2024-12-29.');
   expect(await storedCases()).toHaveLength(1);
 });
 
 test('create_ticket opens a ticket', async () => {
-  expect(await callJson('create_ticket', { ...TOM, summary: 'Can they be repaired?' })).toMatchObject({ kind: 'ticket' });
+  const ticket = await callJson('create_ticket', { ...TOM, summary: 'Can they be repaired?' });
+  expect(ticket).toMatchObject({ kind: 'ticket' });
 });
 
 const post = (body: unknown, headers: Record<string, string> = {}) => request(server).post('/mcp')

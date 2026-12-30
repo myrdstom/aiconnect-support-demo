@@ -78,8 +78,8 @@ function registerReadingTools(server: McpServer, { desk, guides, searchGuides, w
 
   server.registerTool('check_replacement', {
     title: 'Check for a replacement',
-    description: 'Says whether an item can be replaced, and why. The decision is final: explain the reason, and offer a '
-      + 'support ticket when the answer is no.',
+    description: 'Says whether an item can be replaced, and why. The decision is final: explain the reason, and offer '
+      + 'a support ticket when the answer is no.',
     inputSchema: { ...identity, productId },
     annotations: READS,
   }, async (item) => answer(await desk.checkReplacement(item, sessionId)));

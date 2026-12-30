@@ -1,6 +1,6 @@
 # Architecture
 
-Status: proposed, for review before the build. Checked against AI Connect 0.1.28.
+How the demo works, and why it is built this way. Checked against AI Connect 0.1.29.
 
 ## 1. Purpose
 
@@ -62,8 +62,8 @@ backend still calls no model. It sees the arguments of each tool call, and never
 
 | Component | Where | Responsibility |
 | --- | --- | --- |
-| Support portal | Frontend | Product catalogue, product pages, guides, and the chosen sample customer's orders |
-| Chat | Frontend | AI Connect's React panel with our instructions, approval rules, product cards and case cards |
+| Support portal | Frontend | Product catalogue, product pages, guides, the sample customers and the visitor's cases |
+| Chat | Frontend | AI Connect's React panel with our instructions, approval rules, order cards and case cards |
 | Developer view | Frontend | Each tool call with its input, result, error and duration, recorded by a wrapper around AI Connect's MCP client |
 | Data tables | Frontend | Read-only view of the sample orders and the visitor's own cases |
 | MCP server | Backend | Tools for the model: validates input, limits requests, returns a clear result or error |
@@ -150,7 +150,7 @@ tokens, which the server can verify.
 
 | Table | Holds |
 | --- | --- |
-| `products` | 30 products in six categories, with price, specs, warranty length and photo path |
+| `products` | 30 products in six categories, with price, specs and warranty length |
 | `customers` | 6 sample customers and about 200 background customers |
 | `orders`, `order_items` | Purchases, linked to customers and products |
 | `cases` | Replacements and tickets, each with the visitor session that created it |
@@ -196,7 +196,7 @@ replacement per order item in a session. A repeat returns the existing case.
 | Browser | Full conversations with scripted model replies: approve, decline, tool failure, reload, mobile, keyboard |
 | Model evaluation | About 15 conversations on one OpenAI and one Claude model, scored on tool choice, rule-following and links |
 
-All but the last run on every change without an AI account. The evaluation is run by hand, since it needs real accounts.
+All but the last run on every change without an AI account. The evaluation needs real accounts, so it is run by hand. It has not been done yet.
 
 ## 11. Decisions
 
@@ -235,7 +235,3 @@ frontend/
 e2e/              browser tests with scripted model replies
 docs/             architecture, deployment, AI Connect findings
 ```
-
-## 13. Build order
-
-The work is split into the repository's GitHub issues, in order. Each issue becomes one pull request.

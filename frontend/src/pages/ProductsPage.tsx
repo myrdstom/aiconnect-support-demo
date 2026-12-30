@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
+import { LoadState } from '../components/LoadState.tsx';
+import { ProductPhoto } from '../components/ProductPhoto.tsx';
+import { price } from '../lib/price.ts';
 import { useBackend } from '../services/backend.ts';
 import type { Product } from '../services/backend.ts';
-import { LoadState } from '../components/LoadState.tsx';
-import { price } from '../lib/price.ts';
-import { ProductPhoto } from '../components/ProductPhoto.tsx';
 
 const CATEGORIES = [
   ['', 'All'], ['headphones', 'Headphones'], ['earbuds', 'Earbuds'], ['portable-speakers', 'Portable speakers'],
@@ -51,7 +51,9 @@ export function ProductsPage() {
           onChange={(event) => setSearch(event.target.value)} />
         <div role="group" aria-label="Category">
           {CATEGORIES.map(([id, label]) => (
-            <button key={id} type="button" aria-pressed={category === id} onClick={() => setCategory(id)}>{label}</button>
+            <button key={id} type="button" aria-pressed={category === id} onClick={() => setCategory(id)}>
+              {label}
+            </button>
           ))}
         </div>
       </div>

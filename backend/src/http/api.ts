@@ -8,7 +8,7 @@ import type { SupportDesk } from '../support/supportDesk.ts';
 import { RequestError } from './errors.ts';
 import { sessionOf } from './session.ts';
 
-export interface ApiOptions {
+interface ApiOptions {
   catalogue: Catalogue;
   desk: SupportDesk;
   guides: Guide[];

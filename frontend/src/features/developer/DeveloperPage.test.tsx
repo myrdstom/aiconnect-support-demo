@@ -2,12 +2,14 @@ import { cleanup, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router';
 import { afterEach, expect, test, vi } from 'vitest';
-import { SupportContext } from '../support/support.ts';
 import { fakeBackend } from '../../services/testBackend.ts';
+import { SupportContext } from '../support/support.ts';
 import { DeveloperPage } from './DeveloperPage.tsx';
 import type { ToolCallRecord } from './recordCall.ts';
 
-const connection = vi.hoisted(() => ({ state: { status: 'connected', providerName: 'Claude', model: 'opus' } as object }));
+const connection = vi.hoisted(() => ({
+  state: { status: 'connected', providerName: 'Claude', model: 'opus' } as object,
+}));
 vi.mock('@tensorpass/aiconnect-react', () => ({ useAiConnect: () => connection }));
 
 afterEach(() => {
@@ -25,7 +27,8 @@ const show = (calls: ToolCallRecord[] = [], casesVersion = 0) => (
 
 test('each call shows its status, input, result and duration, and the page names the model', () => {
   render(show([
-    { id: '1', name: 'lookup_order', input: { orderNumber: 'KA-1001' }, status: 'done', output: '{"a":1}', milliseconds: 42 },
+    { id: '1', name: 'lookup_order', input: { orderNumber: 'KA-1001' }, status: 'done', output: '{"a":1}',
+      milliseconds: 42 },
     { id: '2', name: 'check_replacement', input: {}, status: 'failed', output: 'Tool error: No order matches.',
       milliseconds: 9 },
   ]));

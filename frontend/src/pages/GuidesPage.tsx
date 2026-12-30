@@ -1,7 +1,7 @@
-import { useBackend } from '../services/backend.ts';
-import type { GuideSummary } from '../services/backend.ts';
 import { GuideList } from '../components/GuideList.tsx';
 import { LoadState } from '../components/LoadState.tsx';
+import { useBackend } from '../services/backend.ts';
+import type { GuideSummary } from '../services/backend.ts';
 
 export function GuidesPage() {
   const { data, error } = useBackend<{ guides: GuideSummary[] }>('/api/guides');

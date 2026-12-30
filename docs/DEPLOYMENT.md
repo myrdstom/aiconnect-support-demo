@@ -1,7 +1,7 @@
 # Putting the demo online
 
-The backend and its database run on Railway, and the site on Netlify. The site is public once it is there, even while
-this repository is private.
+The backend and its database run on Railway, and the site on Netlify. Anyone with the site's address
+can open it.
 
 Both publish the `main` branch, which only a release changes. Work is merged into `develop`.
 
@@ -14,6 +14,7 @@ Both publish the `main` branch, which only a release changes. Work is merged int
    | Setting | Value |
    | --- | --- |
    | Branch | `main` |
+   | Build command | `node --version`. There is nothing to build, and the usual command would build the site |
    | Start command | `npm run start -w backend` |
    | Health check path | `/health` |
    | Replicas | 1, since requests are counted in memory |
@@ -23,8 +24,9 @@ Both publish the `main` branch, which only a release changes. Work is merged int
    | Variable | Value |
    | --- | --- |
    | `NODE_ENV` | `production` |
+   | `RAILPACK_NODE_VERSION` | `24` |
    | `DATABASE_URL` | A reference to the database's own `DATABASE_URL` |
-   | `WEB_ORIGIN` | The site's address, with no slash at the end. Netlify gives it in part 2 |
+   | `WEB_ORIGIN` | The site's address, with no slash at the end. Until part 2 gives it, use `https://example.com` |
 
 4. Give the service a public address.
 
@@ -38,7 +40,7 @@ Request limits count visitors by the `X-Real-IP` header, which Railway writes it
 
 1. Create a site from this repository. `netlify.toml` already has the build command, the folder and the page rule.
    Set the production branch to `main`, since Netlify may pick `develop`.
-2. Add its variables. Both are public, and end up in the page:
+2. Add its variables. Both are public and end up in the page, so do not mark them as secret:
 
    | Variable | Value |
    | --- | --- |
@@ -55,6 +57,9 @@ Open the repository's **Actions** tab, choose **Release**, and run it on `develo
 for new features, or **major** for big or breaking changes. It repeats every check, moves `main` up to `develop` and
 records the next version, with notes listing the pull requests in it. The first release is `v1.0.0`. Railway and
 Netlify then publish `main`. Do this once before the first deployment too, so `main` is up to date.
+
+Railway follows `main` only while its service is connected to this repository. A service that was uploaded with
+`railway up` stays as it is until the next upload.
 
 ## 4. Check it
 
