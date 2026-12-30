@@ -1,6 +1,6 @@
 # Architecture
 
-How the demo works, and why it is built this way. Checked against AI Connect 0.1.29.
+How the demo works, and why it is built this way. Checked against AI Connect 0.1.30.
 
 ## 1. Purpose
 

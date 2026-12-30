@@ -121,6 +121,13 @@ test('a tool that breaks is reported, and nothing is created', async ({ page }) 
   await expect(cases(page)).toHaveCount(0);
 });
 
+test('an answer that names another site is shown in full, without a link to it', async ({ page }) => {
+  await scriptModel(page, ['Try another cable first. See [another shop](https://shop.example/cables) for one.']);
+  await getHelp(page, 'Kestrel One');
+  await expect(chat(page).getByText('Try another cable first. See another shop for one.')).toBeVisible();
+  await expect(chat(page).getByRole('link', { name: 'another shop' })).toHaveCount(0);
+});
+
 test('a visitor with no AI account is told how to connect one', async ({ page }) => {
   await page.route('https://plan.tensorpass.app/**', (route) => route.abort());
   await page.goto('/');
