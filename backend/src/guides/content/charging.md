@@ -1,6 +1,6 @@
 ---
 title: Fix charging problems
-summary: What to try when headphones, earbuds or a speaker will not charge or turn on.
+summary: What to try when the battery is empty, or a product will not charge or turn on.
 products: kestrel-one, kestrel-lite, kestrel-arena, kestrel-buds, buds-sport, buds-pro, kestrel-loop, kestrel-mini, kestrel-trail, kestrel-roam, kestrel-party, kestrel-retro, usb-c-cable
 ---
 

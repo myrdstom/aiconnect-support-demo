@@ -19,4 +19,4 @@ fault.
 
 ## Store it for a long time
 
-Leave the battery about half full, and charge it every three months. A battery stored empty may not recover.
+Leave the battery about half full, and charge it every three months. A battery stored with no charge may not recover.
