@@ -112,6 +112,22 @@ test('a product page shows its photo, warranty and guides, and asks about it', a
   expect(ask).toHaveBeenCalledWith('My Kestrel One has a problem. It will not charge.');
 });
 
+test('the guides are listed', async () => {
+  open('/guides', { '/api/guides': { guides: ONE['/api/products/kestrel-one'].guides } });
+  expect(await screen.findByRole('link', { name: 'Fix charging problems' })).toBeDefined();
+});
+
+test('an item whose warranty ended or that was replaced says so', async () => {
+  const [item] = MAYA.order.items;
+  const items = [
+    { ...item, productId: 'old', inWarranty: false, warrantyEndsOn: '2025-01-01' },
+    { ...item, productId: 'swapped', replaced: true },
+  ];
+  open('/', { ...HOME, '/api/sample-customers': { customers: [{ ...MAYA, order: { ...MAYA.order, items } }] } });
+  expect((await screen.findByText(/Warranty ended/)).textContent).toContain('2025-01-01');
+  expect(screen.getByText('Already replaced')).toBeDefined();
+});
+
 test('a guide shows its steps as a list', async () => {
   open('/guides/charging', { '/api/guides/charging': { guide: {
     title: 'Fix charging problems', summary: 'What to try.',

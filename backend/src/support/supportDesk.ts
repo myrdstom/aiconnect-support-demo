@@ -188,9 +188,9 @@ export function createSupportDesk(db: Database, today: () => string): SupportDes
         ok: true,
         value: decision.eligible && existing
           ? {
-            eligible: false, code: 'already_requested', warrantyEndsOn: decision.warrantyEndsOn,
-            reason: `A replacement was already requested, as case ${existing.number}.`,
-          }
+              eligible: false, code: 'already_requested', warrantyEndsOn: decision.warrantyEndsOn,
+              reason: `A replacement was already requested, as case ${existing.number}.`,
+            }
           : decision,
       };
     },

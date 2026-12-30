@@ -29,6 +29,14 @@ export default defineConfig(({ mode }) => {
     server: { port: 5173, strictPort: true },
     // The built site on this computer gets the headers its host will send.
     preview: { strictPort: true, headers },
-    test: { environment: 'jsdom' },
+    test: {
+      environment: 'jsdom',
+      coverage: {
+        include: ['src/**/*.{ts,tsx}', 'hosting.ts'],
+        exclude: ['src/**/*.test.{ts,tsx}', 'src/main.tsx', 'src/services/testBackend.ts'],
+        reporter: ['text-summary'],
+        thresholds: { statements: 95, branches: 82, functions: 92, lines: 95 },
+      },
+    },
   };
 });
