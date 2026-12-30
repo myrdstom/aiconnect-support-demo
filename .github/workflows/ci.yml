@@ -2,8 +2,10 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [develop]
   pull_request:
+  # Lets the release run these same checks.
+  workflow_call:
 
 permissions:
   contents: read
