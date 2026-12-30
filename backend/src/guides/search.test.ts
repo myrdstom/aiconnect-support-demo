@@ -52,6 +52,11 @@ const LATER_QUESTIONS: [string, string][] = [
   ['battery capacity after two years', 'battery-life'],
 ];
 
+// A battery with no charge left, in the few words a customer or their AI may use.
+const EMPTY_BATTERY = [
+  'battery dead', 'dead battery', 'my headphones are dead', 'the battery is flat', 'battery empty', 'completely dead',
+];
+
 test('there are 13 guides, and each link and product they name is real', () => {
   expect(guides).toHaveLength(13);
   const anchors = guides.flatMap(({ slug, sections }) => sections.map(({ anchor }) => `${slug}#${anchor}`));
@@ -76,6 +81,10 @@ test('the right guide is found for at least 90% of the questions written later',
   const missed = LATER_QUESTIONS.filter(([question, expected]) => (
     !search(question).some(({ guide }) => guide.slug === expected)));
   expect(missed.length / LATER_QUESTIONS.length, JSON.stringify(missed)).toBeLessThanOrEqual(0.1);
+});
+
+test.each(EMPTY_BATTERY)('an empty battery leads to the charging guide first: %s', (question) => {
+  expect(search(question, { productId: 'kestrel-one' })[0]?.guide.slug).toBe('charging');
 });
 
 test.each([

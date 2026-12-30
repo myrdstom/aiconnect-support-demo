@@ -9,7 +9,7 @@ with won would you your im ive dont doesnt isnt wont cant didnt still keep reall
 // From a customer's word to the guides' word. Both are cut to their stems below, as the text's own words are.
 const SAME_MEANING: Record<string, string> = {
   pad: 'cushion', mic: 'microphone', earphone: 'earbud', bud: 'earbud', headset: 'headphone', buzz: 'hum',
-  crackl: 'crackle', dead: 'nothing', frozen: 'freeze', stuck: 'freeze', anc: 'cancel',
+  crackl: 'crackle', dead: 'empty', flat: 'empty', frozen: 'freeze', stuck: 'freeze', anc: 'cancel',
   water: 'wet', rain: 'wet', sweat: 'wet', spill: 'wet', drain: 'run', die: 'run', last: 'run', cut: 'drop',
   stutter: 'drop', disconnect: 'drop', guarantee: 'warranty', broken: 'fault', faulty: 'fault', replac: 'replace',
   router: 'wifi', network: 'wifi', record: 'recording', join: 'connect',
