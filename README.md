@@ -11,12 +11,28 @@ supplies the tools and the business rules, and holds no AI provider key.
 
 **Stack:** React and Vite on Netlify; Node.js, Express and Postgres on Railway; TypeScript throughout.
 
+![The assistant asks before it requests a replacement](docs/images/approval.png)
+
+## Try it in two minutes
+
+1. Open the site and press **Get help** beside Maya, then **It will not charge**.
+2. Choose an AI if the site asks for one.
+3. Say that the steps did not help, and approve the replacement. Its case number appears on the page.
+4. Open **Developer view** at the bottom of the page to see each tool call.
+
+| The approved replacement | The developer view |
+| --- | --- |
+| ![A case number in the chat and on the page](docs/images/case.png) | ![Each tool call with its result](docs/images/developer.png) |
+
+The AI's words in these pictures are scripted, as in the browser tests. The orders, rules and case come from the real
+backend.
+
 ## What it is meant to show
 
 - An AI assistant completing a business process, not only answering questions.
 - Rules enforced by the server, whatever the model says.
 - Customer approval before any action.
-- The same tools working with OpenAI and Claude models.
+- Tools that do not depend on one AI provider, since each visitor brings their own.
 - A developer view showing each tool call, its result and how long it took.
 
 ## Run it
@@ -57,5 +73,23 @@ removes it.
 Read [the architecture](docs/ARCHITECTURE.md) for the design and the reasons behind it, and
 [the findings](docs/AI_CONNECT_FINDINGS.md) for the AI Connect bug met on the way. To put it online, follow
 [the deployment steps](docs/DEPLOYMENT.md). Pull requests go into `develop`, and `main` holds what has been released.
+
+## Known limits and next steps
+
+- **Identity:** an order number and its email are enough to see an order. A real shop would need customers to sign in,
+  and the server to check who approved an action.
+- **Real models:** the automated tests use scripted replies. Comparing OpenAI and Claude models on the same
+  conversations is still to be done.
+- **Tool list:** the chat reads the tool list for each question and sends it with nearly every request to the AI, roughly
+  900 tokens for these five tools. With many more, I would keep a copy and offer only the tools a task needs.
+- **Conversation history:** earlier messages and tool results are sent again, so a long chat costs more. Guide search
+  returns three sections at most to limit this. Next, I would summarise older messages and drop old tool results.
+- **Request limits:** these are counted in memory, which suits one server. Several would need a shared store.
+- **Guide search:** it matches words, not meaning, so an unusual way of describing a problem can find nothing.
+
+## How AI was used
+
+I built this with Claude Code, which wrote most of the code, tests and documents under my direction. I chose the project
+and what it should do, and made the decisions along the way.
 
 All customers, orders and products are fictional. Nothing is shipped, charged or sent.
