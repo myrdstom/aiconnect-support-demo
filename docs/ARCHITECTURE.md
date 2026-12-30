@@ -196,7 +196,7 @@ replacement per order item in a session. A repeat returns the existing case.
 | Browser | Full conversations with scripted model replies: approve, decline, tool failure, reload, mobile, keyboard |
 | Model evaluation | About 15 conversations on one OpenAI and one Claude model, scored on tool choice, rule-following and links |
 
-All but the last run on every change without an AI account. The evaluation needs real accounts, so it is run by hand. It has not been done yet.
+All but the last run on every change without an AI account. The evaluation needs real accounts, so it is run by hand. The live demo has been tried by hand with a real AI account and works. The scored comparison across the two models is still to be done.
 
 ## 11. Decisions
 
