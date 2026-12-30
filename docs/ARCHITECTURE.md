@@ -216,6 +216,7 @@ All but the last run on every change without an AI account. The evaluation is ru
 backend/
   src/domain/     warranty and replacement rules
   src/support/    what a customer can do: find an order, ask for a replacement, open a ticket
+  src/catalogue/  the products, sample customers and orders the pages show
   src/guides/     guide content and search
   src/mcp/        MCP tools
   src/http/       REST endpoints, CORS, request limits
