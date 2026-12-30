@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 
-export const BACKEND_URL: string = import.meta.env.VITE_BACKEND_URL ?? 'http://localhost:3001';
+export const BACKEND_URL: string = import.meta.env.VITE_BACKEND_URL || 'http://localhost:3001';
 const SESSION_KEY = 'kestrel-session';
 
 export interface OrderItem {

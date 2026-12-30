@@ -26,8 +26,9 @@ export function SupportChat({ ref, events, open, inPlace, onOpenChange }: Suppor
   const nameOf = (id: unknown) => data?.products.find((product) => product.id === id)?.name;
   return (
     <AiChatPanel ref={ref} className={inPlace ? 'support-panel in-place' : 'support-panel'} open={open}
-      onOpenChange={onOpenChange} system={SYSTEM} tools={tools} title="Support assistant" launcherLabel="Ask the assistant" intro="What can we help you fix?"
-      placeholder="Describe the problem" suggestions={SUGGESTIONS} toolLabels={TOOL_LABELS} approval={APPROVAL}
+      onOpenChange={onOpenChange} system={SYSTEM} tools={tools} toolLabels={TOOL_LABELS} approval={APPROVAL}
+      title="Support assistant" launcherLabel="Ask the assistant" intro="What can we help you fix?"
+      placeholder="Describe the problem" suggestions={SUGGESTIONS}
       approvalDetails={(call) => <ActionDetails call={call} itemName={nameOf(call.arguments.productId)} />}
       renderToolResults={(turn) => <ToolCards tools={turn.tools} />}
       footer="Demo data only. Do not enter real personal details." />

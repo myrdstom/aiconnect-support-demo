@@ -27,8 +27,10 @@ test('a refused, declined or unfinished call gets no card', () => {
 });
 
 test('the approval card says what will happen', () => {
-  render(<ActionDetails itemName="Kestrel One" call={call('request_replacement', { productId: 'kestrel-one', orderNumber: 'KA-1001',
-    email: 'maya.chen@example.com', fault: 'It does not charge' })} />);
+  const request = call('request_replacement', {
+    productId: 'kestrel-one', orderNumber: 'KA-1001', email: 'maya.chen@example.com', fault: 'It does not charge',
+  });
+  render(<ActionDetails itemName="Kestrel One" call={request} />);
   expect(screen.getByText('Request a replacement for one item of order KA-1001.')).toBeDefined();
   expect(screen.getByText('Kestrel One')).toBeDefined();
   expect(screen.getByText('It does not charge')).toBeDefined();

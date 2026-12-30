@@ -1,9 +1,9 @@
 // What the backend holds: the visitor's own cases and every sample order, to compare with what the assistant says.
 
 import { useState } from 'react';
+import { LoadState } from '../../components/LoadState.tsx';
 import { useBackend } from '../../services/backend.ts';
 import type { SupportCase } from '../../services/backend.ts';
-import { LoadState } from '../../components/LoadState.tsx';
 import { useSupport } from '../support/support.ts';
 
 interface OrdersPage {

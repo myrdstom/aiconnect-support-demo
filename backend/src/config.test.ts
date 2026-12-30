@@ -16,3 +16,11 @@ test('a developer\'s computer needs no settings', () => {
     port: 3001, webOrigin: 'http://localhost:5173', requestsPerMinute: 120, database: { url: undefined },
   });
 });
+
+test.each(['', 'many', '0', '-5', '1.5'])('a request limit of "%s" stops the start', (limit) => {
+  expect(() => readConfig({ REQUESTS_PER_MINUTE: limit })).toThrow('REQUESTS_PER_MINUTE');
+});
+
+test('numbers are read from the settings', () => {
+  expect(readConfig({ PORT: '8080', REQUESTS_PER_MINUTE: '60' })).toMatchObject({ port: 8080, requestsPerMinute: 60 });
+});

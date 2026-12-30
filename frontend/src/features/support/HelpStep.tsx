@@ -4,9 +4,9 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { useAiConnect } from '@tensorpass/aiconnect-react';
+import { ProductPhoto } from '../../components/ProductPhoto.tsx';
 import { useBackend } from '../../services/backend.ts';
 import type { GuideSummary } from '../../services/backend.ts';
-import { ProductPhoto } from '../../components/ProductPhoto.tsx';
 import type { HelpItem } from './support.ts';
 
 // The problem each guide solves, in a customer's words. A guide about something else has none.

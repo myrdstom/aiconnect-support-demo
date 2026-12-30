@@ -1,20 +1,20 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { AiModuleHandle } from '@tensorpass/aiconnect-react';
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router';
-import { SupportChat } from './features/support/chat/SupportChat.tsx';
 import { DeveloperPage } from './features/developer/DeveloperPage.tsx';
 import type { ToolCallRecord } from './features/developer/recordCall.ts';
+import { SupportChat } from './features/support/chat/SupportChat.tsx';
+import { HelpStep } from './features/support/HelpStep.tsx';
+import { SignOut } from './features/support/SignOut.tsx';
+import { SupportContext } from './features/support/support.ts';
+import type { HelpItem } from './features/support/support.ts';
+import { useAskOnceConnected } from './features/support/useAskOnceConnected.ts';
 import { GuidePage } from './pages/GuidePage.tsx';
 import { GuidesPage } from './pages/GuidesPage.tsx';
 import { NotFoundPage } from './pages/NotFoundPage.tsx';
 import { ProductPage } from './pages/ProductPage.tsx';
 import { ProductsPage } from './pages/ProductsPage.tsx';
 import { SupportPage } from './pages/SupportPage.tsx';
-import { HelpStep } from './features/support/HelpStep.tsx';
-import { SignOut } from './features/support/SignOut.tsx';
-import { SupportContext } from './features/support/support.ts';
-import type { HelpItem } from './features/support/support.ts';
-import { useAskOnceConnected } from './features/support/useAskOnceConnected.ts';
 
 // Each address gets a page of its own, so nothing loaded for one product or guide shows on the next.
 function Pages() {

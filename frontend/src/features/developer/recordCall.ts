@@ -18,7 +18,8 @@ const textOf = (result: unknown): string => typeof result === 'string' ? result 
 
 /** Runs a call, and reports it as it starts and as it ends. */
 export async function recordCall<T>(
-  call: Pick<ToolCallRecord, 'name' | 'input'>, run: () => Promise<T>, report: ReportCall, now = () => performance.now(),
+  call: Pick<ToolCallRecord, 'name' | 'input'>, run: () => Promise<T>, report: ReportCall,
+  now = () => performance.now(),
 ): Promise<T> {
   const started = { ...call, id: crypto.randomUUID() };
   const startedAt = now();

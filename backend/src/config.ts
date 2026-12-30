@@ -21,8 +21,16 @@ function checkLive({ DATABASE_URL, WEB_ORIGIN }: Environment): void {
     throw new Error('Set DATABASE_URL to the address of the Postgres database.');
   }
   if (!WEB_ORIGIN || !/^https:\/\/[^/]+$/.test(WEB_ORIGIN)) {
-    throw new Error('Set WEB_ORIGIN to the site\'s address, such as https://support.example, with no slash at the end.');
+    throw new Error('Set WEB_ORIGIN to the site\'s address, with no slash at the end: https://support.example');
   }
+}
+
+// A number that cannot be read would turn the request limit off without a word, so it stops the start too.
+function wholeNumber(name: string, value: string): number {
+  if (!/^[1-9]\d*$/.test(value)) {
+    throw new Error(`Set ${name} to a whole number of 1 or more, or leave it out.`);
+  }
+  return Number(value);
 }
 
 export function readConfig(env: Environment = process.env): Config {
@@ -30,9 +38,9 @@ export function readConfig(env: Environment = process.env): Config {
     checkLive(env);
   }
   return {
-    port: Number(env.PORT ?? 3001),
+    port: wholeNumber('PORT', env.PORT ?? '3001'),
     database: { url: env.DATABASE_URL, folder: env.DATABASE_FOLDER ?? LOCAL_DATABASE_FOLDER },
     webOrigin: env.WEB_ORIGIN ?? 'http://localhost:5173',
-    requestsPerMinute: Number(env.REQUESTS_PER_MINUTE ?? 120),
+    requestsPerMinute: wholeNumber('REQUESTS_PER_MINUTE', env.REQUESTS_PER_MINUTE ?? '120'),
   };
 }

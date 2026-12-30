@@ -1,11 +1,11 @@
 import { Link, useParams } from 'react-router';
+import { GuideList } from '../components/GuideList.tsx';
+import { LoadState } from '../components/LoadState.tsx';
+import { ProductPhoto } from '../components/ProductPhoto.tsx';
+import { HelpButton } from '../features/support/HelpButton.tsx';
+import { price } from '../lib/price.ts';
 import { useBackend } from '../services/backend.ts';
 import type { GuideSummary, Product } from '../services/backend.ts';
-import { GuideList } from '../components/GuideList.tsx';
-import { HelpButton } from '../features/support/HelpButton.tsx';
-import { LoadState } from '../components/LoadState.tsx';
-import { price } from '../lib/price.ts';
-import { ProductPhoto } from '../components/ProductPhoto.tsx';
 import { NotFoundPage } from './NotFoundPage.tsx';
 
 function warranty(months: number): string {

@@ -5,16 +5,19 @@ import express from 'express';
 import type { ErrorRequestHandler, Express } from 'express';
 import { createCatalogue } from '../catalogue/catalogue.ts';
 import type { Database } from '../db/database.ts';
+import type { Guide } from '../guides/guides.ts';
 import { createGuideSearch } from '../guides/search.ts';
 import { createMcpRoute } from '../mcp/route.ts';
+import type { SupportDesk } from '../support/supportDesk.ts';
 import { createApi } from './api.ts';
-import type { ApiOptions } from './api.ts';
 import { browserAccess } from './browserAccess.ts';
 import { RequestError, bodyError, sendError } from './errors.ts';
 import { rateLimit } from './rateLimit.ts';
 
-export interface AppOptions extends Omit<ApiOptions, 'catalogue'> {
+export interface AppOptions {
   db: Database;
+  desk: SupportDesk;
+  guides: Guide[];
   // The address of the site whose pages may use this backend.
   webOrigin: string;
   requestsPerMinute: number;
