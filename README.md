@@ -7,7 +7,7 @@ once they approve it.
 Answers run on the visitor's own AI account through [AI Connect](https://github.com/tensorpass/aiconnect). The site
 supplies the tools and the business rules, and holds no AI provider key.
 
-**Try it:** https://effervescent-malasada-e53965.netlify.app
+**Try it:** https://kestrel-audio.netlify.app
 
 **Stack:** React and Vite on Netlify; Node.js, Express and Postgres on Railway; TypeScript throughout.
 
