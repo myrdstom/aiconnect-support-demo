@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import type { GuideSummary } from './backend.ts';
+import type { GuideSummary } from '../services/backend.ts';
 
 /** `heading` is the level that follows the heading above the list. */
 export function GuideList({ guides, heading: Heading }: { guides: GuideSummary[]; heading: 'h2' | 'h3' }) {

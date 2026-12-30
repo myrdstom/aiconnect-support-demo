@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
-import { useBackend } from '../backend.ts';
-import type { Product } from '../backend.ts';
-import { LoadState } from '../LoadState.tsx';
-import { price } from '../price.ts';
-import { ProductPhoto } from '../ProductPhoto.tsx';
+import { useBackend } from '../services/backend.ts';
+import type { Product } from '../services/backend.ts';
+import { LoadState } from '../components/LoadState.tsx';
+import { price } from '../lib/price.ts';
+import { ProductPhoto } from '../components/ProductPhoto.tsx';
 
 const CATEGORIES = [
   ['', 'All'], ['headphones', 'Headphones'], ['earbuds', 'Earbuds'], ['portable-speakers', 'Portable speakers'],

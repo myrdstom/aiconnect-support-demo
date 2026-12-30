@@ -1,6 +1,6 @@
 import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
-import { MAYA } from '../testBackend.ts';
+import { MAYA } from '../../../services/testBackend.ts';
 import { ActionDetails } from './ActionDetails.tsx';
 import { ToolCards } from './ToolCards.tsx';
 

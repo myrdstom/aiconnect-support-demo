@@ -210,22 +210,29 @@ All but the last run on every change without an AI account. The evaluation is ru
 | Keyword search | Small set of guides, no key or extra service, easy to test | Embeddings, if wording mismatches hurt results |
 | Free-licence photos, stored in the project | Realistic, and no dependency on another site | Illustrations |
 
-## 12. Planned layout
+## 12. Layout
 
 ```text
 backend/
   src/domain/     warranty and replacement rules
-  src/db/         schema, migrations, seed data
+  src/support/    what a customer can do: find an order, ask for a replacement, open a ticket
   src/guides/     guide content and search
   src/mcp/        MCP tools
   src/http/       REST endpoints, CORS, request limits
+  src/db/         schema, connection, seed data
+  migrations/     the database's changes, in order
 frontend/
-  src/pages/      catalogue, product, guides, orders
-  src/chat/       AI Connect setup, cards, approval, traced tool source
-  src/devtools/   developer view: tool calls and data
-  public/photos/    photos, each in three sizes
+  src/pages/      support, products and guides
+  src/features/
+    support/      getting help, connecting an AI, and the chat with its cards and approval
+    developer/    developer view: tool calls and data
+  src/components/ parts used in several places
+  src/services/   requests to the backend
+  src/lib/        small helpers
+  src/styles/     theme (colours, sizes, movement) and the styles of each area
+  public/photos/  photos, each in three sizes, with their credits
 e2e/              browser tests with scripted model replies
-docs/             architecture, photo credits
+docs/             architecture, deployment, AI Connect findings
 ```
 
 ## 13. Build order

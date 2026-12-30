@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
 import { Link, useLocation, useParams } from 'react-router';
-import { useBackend } from '../backend.ts';
-import type { Guide } from '../backend.ts';
-import { LoadState } from '../LoadState.tsx';
+import { useBackend } from '../services/backend.ts';
+import type { Guide } from '../services/backend.ts';
+import { LoadState } from '../components/LoadState.tsx';
 import { NotFoundPage } from './NotFoundPage.tsx';
 
 const STEP = /^\d+\.\s+/;

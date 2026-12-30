@@ -1,0 +1,13 @@
+.filters, .filters div { display: flex; flex-wrap: wrap; gap: 8px; }
+.filters input { flex: 1 1 260px; padding: 9px 12px; border: 1px solid var(--outline); border-radius: 8px;
+  font: inherit; }
+.filters button { padding: 8px 14px; border: 1px solid var(--outline); border-radius: 99px; background: var(--surface);
+  color: var(--ink); font: inherit; cursor: pointer; }
+.filters button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--on-accent); }
+.products { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(min(45%, 200px), 1fr)); }
+.products .card { height: 100%; color: inherit; text-decoration: none; }
+.products .card:hover { border-color: var(--accent); }
+
+.product { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; }
+.details { display: grid; gap: 16px; align-content: start; }

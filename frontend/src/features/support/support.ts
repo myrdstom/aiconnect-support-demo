@@ -1,7 +1,7 @@
 // What the pages share with the assistant: a way to get help with an item, and what it did so far.
 
 import { createContext, useContext } from 'react';
-import type { ToolCallRecord } from './devtools/recordCall.ts';
+import type { ToolCallRecord } from '../developer/recordCall.ts';
 
 export interface HelpItem {
   id: string;
