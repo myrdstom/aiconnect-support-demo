@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { AiModuleHandle } from '@tensorpass/aiconnect-react';
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router';
+import { Mark } from './components/Mark.tsx';
 import { DeveloperPage } from './features/developer/DeveloperPage.tsx';
 import type { ToolCallRecord } from './features/developer/recordCall.ts';
 import { SupportChat } from './features/support/chat/SupportChat.tsx';
@@ -78,7 +79,7 @@ export function App() {
       <div className={isBeside ? 'page beside' : 'page'}>
         <header>
           <nav aria-label="Main">
-            <NavLink to="/" className="brand">Kestrel Audio</NavLink>
+            <NavLink to="/" className="brand"><Mark />Kestrel Audio</NavLink>
             <NavLink to="/" end>Support</NavLink>
             <NavLink to="/products">Products</NavLink>
             <NavLink to="/guides">Guides</NavLink>

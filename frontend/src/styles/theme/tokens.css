@@ -1,21 +1,45 @@
+/* Only the letters the site uses: the browser asks for the second file when a page needs an accent beyond the first. */
+@font-face { font-family: Rubik; font-weight: 300 900; font-display: swap;
+  src: url('@fontsource-variable/rubik/files/rubik-latin-wght-normal.woff2') format('woff2'); }
+@font-face { font-family: Rubik; font-weight: 300 900; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F;
+  src: url('@fontsource-variable/rubik/files/rubik-latin-ext-wght-normal.woff2') format('woff2'); }
+
+/* A kestrel's colours: slate blue for the parts you use, apricot for warmth behind them. */
 :root {
-  --ink: #1d2433;
-  --muted: #5b6475;
-  --line: #dde1e8;
-  --ground: #f4f5f7;
+  --ink: #24344f;
+  --muted: #56647c;
+  --line: #e3e9f2;
+  --ground: #fff;
   --surface: #fff;
-  --outline: #7c8494;
-  --accent: #b4441c;
+  --tint: #eef3fa;
+  --tint-strong: #dce7f6;
+  --apricot: #ffd9bd;
+  --outline: #7b89a1;
+  --accent: #24344f;
   --on-accent: #fff;
-  --focus: #1d5fd1;
-  --success: #2b7a4b;
+  --link: #2f5a96;
+  --focus: #2563c9;
+  --success: #23724a;
+  --success-tint: #e3f4ea;
   --danger: #b3261e;
+
+  --round-small: 12px;
+  --round: 24px;
+  --pill: 99px;
+  --lift: 0 1px 2px rgb(36 52 79 / 5%), 0 12px 32px -8px rgb(36 52 79 / 14%);
+
+  --aic-ink: var(--ink);
+  --aic-muted: var(--muted);
+  --aic-border: var(--line);
+  --aic-ground: var(--tint);
   --aic-accent: var(--accent);
+  --aic-focus: var(--focus);
   --beside: clamp(320px, 34vw, 420px);
   --aic-panel-width: var(--beside);
   --move: 320ms cubic-bezier(0.4, 0, 0.2, 1);
+
   color: var(--ink);
   background: var(--ground);
-  font: 16px/1.5 system-ui, sans-serif;
+  font: 16px/1.55 Rubik, system-ui, sans-serif;
   color-scheme: light;
 }

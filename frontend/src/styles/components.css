@@ -1,30 +1,47 @@
-section, .cards { display: grid; gap: 12px; align-content: start; }
+section, .cards { display: grid; gap: 16px; align-content: start; }
+/* Room above a section a link leads to. */
+section { scroll-margin-top: 24px; }
+section > h2 + p { margin-top: -8px; color: var(--muted); }
 .lead { display: grid; gap: 12px; max-width: 62ch; }
 
-.card { display: grid; gap: 6px; align-content: start; padding: 16px; background: var(--surface);
-  border: 1px solid var(--line); border-radius: 12px; }
-.case { border-left: 4px solid var(--accent); }
-.number { font-size: 1.125rem; }
+.card { display: grid; gap: 8px; align-content: start; padding: 24px; background: var(--surface);
+  border: 1px solid var(--line); border-radius: var(--round); }
+.number { font-size: 1.25rem; letter-spacing: 0.01em; }
+/* In the chat there is less room, and AI Connect's own cards set the scale. */
+.cards .card { padding: 16px; border-radius: 16px; }
+.cards h3 { font-size: 1rem; }
+
+/* What the visitor's approval made, so it is the one card with colour of its own. */
+.case { background: linear-gradient(120deg, #e6effb, #fdf0e6); border-color: transparent; }
+.cases > p { color: var(--muted); }
+
 .customers, .guides { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
-  gap: 16px; }
+  gap: 20px; }
 /* Two columns with or without the assistant beside the page, so no card jumps as it opens. */
 .customers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.photo { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 8px;
-  background: var(--surface); }
+.customers .card { box-shadow: var(--lift); border-color: transparent; }
+.customers .items { align-self: end; }
+.photo { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover;
+  border-radius: var(--round-small); background: var(--surface); }
 
-.items { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 10px; }
-.items li { display: flex; align-items: center; gap: 12px; }
-.items .photo { width: 56px; flex: none; }
+.items { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 14px; }
+.items li { display: flex; align-items: center; gap: 14px; }
+.items .photo { width: 60px; flex: none; }
 .items span { flex: 1; }
-.button { justify-self: start; flex: none; padding: 9px 16px; border: 0; border-radius: 8px; background: var(--accent);
-  color: var(--on-accent); font: inherit; cursor: pointer; }
-.button:hover { filter: brightness(0.9); }
-.quiet { padding: 9px 14px; border: 1px solid var(--outline); border-radius: 8px; background: var(--surface);
-  color: var(--ink); font: inherit; cursor: pointer; }
-.quiet:hover { background: var(--ground); }
+.cover.active { color: var(--success); }
 
-.specs { border-top: 1px solid var(--line); }
-.specs div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0;
+.button { display: inline-block; justify-self: start; flex: none; padding: 13px 26px; border: 0;
+  border-radius: var(--pill); background: var(--accent); color: var(--on-accent); font: inherit; font-weight: 500;
+  text-decoration: none; cursor: pointer; box-shadow: var(--lift); }
+.button:hover { background: #34496d; }
+/* One in every row, so they are quieter than the page's main button. */
+.items .button { padding: 9px 18px; background: var(--tint-strong); color: var(--ink); box-shadow: none; }
+.items .button:hover { background: #cbdbf0; }
+.quiet { padding: 10px 18px; border: 1px solid var(--outline); border-radius: var(--pill); background: var(--surface);
+  color: var(--ink); font: inherit; cursor: pointer; }
+.quiet:hover { background: var(--tint); }
+
+.specs div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0;
   border-bottom: 1px solid var(--line); }
 .specs dt, .action dt { color: var(--muted); }
 .specs dd, .action dd { margin: 0; overflow-wrap: anywhere; }

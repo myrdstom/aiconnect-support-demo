@@ -1,16 +1,18 @@
 /* Long tables and results scroll inside their own box, so the page never scrolls sideways. */
 .calls { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-.call { border-left: 4px solid var(--success); min-width: 0; }
-.call.running { border-left-color: var(--outline); }
-.call.failed { border-left-color: var(--danger); }
+.call { min-width: 0; }
+.call small { padding: 2px 12px; border-radius: var(--pill); background: var(--success-tint); color: var(--success); }
+.call.running small { background: var(--tint); color: var(--muted); }
+.call.failed small { background: #fdeceb; color: var(--danger); }
 .call > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
-.call pre { margin: 0; padding: 12px; max-height: 260px; overflow: auto; background: var(--ground); border-radius: 8px;
+.call pre { margin: 0; padding: 16px; max-height: 260px; overflow: auto; background: var(--tint);
+  border-radius: var(--round-small);
   font-size: 0.8125rem; }
-.table { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.table { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--round); }
 table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
-th, td { padding: 10px 16px; text-align: left; border-bottom: 1px solid var(--line); }
+th, td { padding: 12px 20px; text-align: left; border-bottom: 1px solid var(--line); }
 tr:last-child td { border-bottom: 0; }
 .pager { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-.pager button { padding: 8px 14px; border: 1px solid var(--outline); border-radius: 8px; background: var(--surface);
+.pager button { padding: 8px 14px; border: 1px solid var(--outline); border-radius: var(--pill); background: var(--surface);
   color: var(--ink); font: inherit; cursor: pointer; }
 .pager button:disabled { opacity: 0.5; cursor: default; }

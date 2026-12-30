@@ -6,13 +6,16 @@
 .help-step h2:focus { outline: none; }
 .help-step ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; min-height: 240px;
   align-content: start; }
-.help-step li button { width: 100%; text-align: left; }
+.help-step li button { width: 100%; padding: 12px 18px; border-color: transparent; background: var(--tint);
+  text-align: left; }
+.help-step li button:hover { background: var(--tint-strong); }
 .help-step form, .help-step label { display: grid; gap: 8px; }
-.help-step input { width: 100%; padding: 9px 12px; border: 1px solid var(--outline); border-radius: 8px; font: inherit;
-  }
+.help-step input { width: 100%; padding: 11px 18px; border: 1px solid var(--outline); border-radius: var(--pill);
+  font: inherit; }
 .help-item { display: flex; align-items: center; gap: 12px; }
 .help-item .photo { width: 56px; }
-.help-item span { flex: 1; }@keyframes beside-in { from { transform: translateX(100%); } }
+.help-item span { flex: 1; }
+@keyframes beside-in { from { transform: translateX(100%); } }
 
 /* Our grey for small text reaches into AI Connect's window, where that text is faded too and gets hard to read. */
 .aic-choice .aic-choice-name small { color: inherit; opacity: 1; }

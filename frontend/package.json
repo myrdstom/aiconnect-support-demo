@@ -11,6 +11,7 @@
     "test": "vitest run --coverage"
   },
   "dependencies": {
+    "@fontsource-variable/rubik": "^6.0.1",
     "@tensorpass/aiconnect": "^0.1.30",
     "@tensorpass/aiconnect-react": "^0.1.30",
     "react": "^19.3.1",

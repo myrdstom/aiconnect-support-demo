@@ -1,10 +1,12 @@
 * { box-sizing: border-box; }
 body { margin: 0; }
 h1, h2, h3, p, dl { margin: 0; }
-h1 { font-size: 2rem; line-height: 1.2; }
-h2 { font-size: 1.25rem; }
-h3, .card h2 { font-size: 1rem; }
+h1, h2, h3 { font-weight: 600; text-wrap: balance; }
+h1 { font-size: 2.5rem; line-height: 1.1; letter-spacing: -0.02em; }
+h2 { font-size: 1.5rem; line-height: 1.25; letter-spacing: -0.01em; }
+h3, .card h2 { font-size: 1.125rem; letter-spacing: 0; }
+strong { font-weight: 600; }
 time { white-space: nowrap; }
 small { display: block; color: var(--muted); font-size: 0.875rem; overflow-wrap: anywhere; }
-a { color: var(--accent); }
+a { color: var(--link); text-underline-offset: 3px; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }

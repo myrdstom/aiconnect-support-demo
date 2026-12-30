@@ -1,13 +1,20 @@
 .filters, .filters div { display: flex; flex-wrap: wrap; gap: 8px; }
-.filters input { flex: 1 1 260px; padding: 9px 12px; border: 1px solid var(--outline); border-radius: 8px;
-  font: inherit; }
-.filters button { padding: 8px 14px; border: 1px solid var(--outline); border-radius: 99px; background: var(--surface);
+.filters { gap: 16px; }
+.filters input { flex: 1 1 100%; padding: 13px 22px; border: 1px solid var(--outline); border-radius: var(--pill);
+  background: var(--surface); color: var(--ink); font: inherit; }
+.filters button { padding: 8px 16px; border: 0; border-radius: var(--pill); background: var(--tint);
   color: var(--ink); font: inherit; cursor: pointer; }
-.filters button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--on-accent); }
-.products { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px;
+.filters button:hover { background: var(--tint-strong); }
+.filters button[aria-pressed='true'] { background: var(--accent); color: var(--on-accent); }
+/* The photo is the card. Its name and price stand under it, with no box around them. */
+.products { list-style: none; margin: 0; padding: 0; display: grid; gap: 32px 20px;
   grid-template-columns: repeat(auto-fill, minmax(min(45%, 200px), 1fr)); }
-.products .card { height: 100%; color: inherit; text-decoration: none; }
-.products .card:hover { border-color: var(--accent); }
+.products .card { height: 100%; padding: 0; gap: 2px; border: 0; border-radius: var(--round); background: none;
+  color: inherit; text-decoration: none; }
+.products .photo { margin-bottom: 10px; border-radius: var(--round); box-shadow: 0 0 0 1px var(--line);
+  transition: box-shadow 200ms; }
+.products .card:hover .photo { box-shadow: 0 0 0 1px var(--line), var(--lift); }
 
-.product { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; }
-.details { display: grid; gap: 16px; align-content: start; }
+.product { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; }
+.product > .photo { border-radius: 32px; box-shadow: var(--lift); }
+.details { display: grid; gap: 18px; align-content: start; }
