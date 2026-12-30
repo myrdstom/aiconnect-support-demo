@@ -20,8 +20,8 @@ test('the page may reach only the services it uses, and no site may frame it', a
   const headers = (await request.get('/products/kestrel-one')).headers();
   const policy = headers['content-security-policy']!;
   expect(policy).toContain(`connect-src 'self' ${BACKEND} https://openrouter.ai https://plan.tensorpass.app`);
-  expect(policy).toContain("script-src 'self';");
-  expect(policy).toContain("frame-ancestors 'none'");
+  expect(policy).toContain('script-src \'self\';');
+  expect(policy).toContain('frame-ancestors \'none\'');
   expect(headers['x-content-type-options']).toBe('nosniff');
 });
 

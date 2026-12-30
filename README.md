@@ -42,7 +42,11 @@ starting point; stop the backend first.
 
 `npm run lint`, `npm run typecheck`, `npm test`, `npm run test:browser` and `npm run build` are the checks each pull
 request runs. The browser tests use a scripted model, so they need no AI account; run
-`npx playwright install chromium` once before them.
+`npx playwright install chromium` once before them. `npm run lint` checks the formatting too, and `npm test` fails when
+too little of the code is covered.
+
+The tests in `e2e/wallet` install a small extension that stands in for AI Wallet, with a window of its own to approve
+the site. They follow a visitor who connects it, asks, acts, and changes their mind in the wallet.
 
 The backend's tests run on a Postgres inside the test process. To run them on a real server too, as CI does, set
 `TEST_DATABASE_URL` to its address before `npm test -w backend`. Each test file makes a database of its own there and

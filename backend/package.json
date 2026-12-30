@@ -7,7 +7,7 @@
     "dev": "node --watch src/main.ts",
     "start": "node src/main.ts",
     "typecheck": "tsc",
-    "test": "vitest run",
+    "test": "vitest run --coverage",
     "db:migration": "drizzle-kit generate",
     "db:background": "node scripts/generate-background.ts",
     "db:reset": "node scripts/reset-database.ts"

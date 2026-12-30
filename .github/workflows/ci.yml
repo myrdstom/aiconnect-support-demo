@@ -31,6 +31,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm audit --audit-level=high
+      # Checks the formatting too.
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
@@ -52,5 +53,6 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps --only-shell chromium
+      # The full browser, since the smaller one cannot load the wallet extension.
+      - run: npx playwright install --with-deps chromium
       - run: npm run test:browser

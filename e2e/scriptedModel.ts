@@ -27,8 +27,8 @@ function streamOf(step: Step, id: string): string {
   const answer = typeof step === 'string'
     ? chunk({ content: step }, 'stop')
     : chunk({ tool_calls: [{
-      index: 0, id, type: 'function', function: { name: step.tool, arguments: JSON.stringify(step.args) },
-    }] }, 'tool_calls');
+        index: 0, id, type: 'function', function: { name: step.tool, arguments: JSON.stringify(step.args) },
+      }] }, 'tool_calls');
   return `${answer}data: [DONE]\n\n`;
 }
 
