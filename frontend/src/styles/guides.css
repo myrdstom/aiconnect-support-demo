@@ -1,3 +1,6 @@
-.guide { max-width: 70ch; display: grid; gap: 24px; }
+.guide { max-width: 70ch; display: grid; gap: 32px; }
 .guide > a { justify-self: start; }
-.guide ol { margin: 0; padding-left: 24px; display: grid; gap: 8px; }
+.guide > h1 + p { margin-top: -16px; font-size: 1.1875rem; color: var(--muted); }
+.guide ol { margin: 0; padding: 24px 24px 24px 48px; display: grid; gap: 12px; background: var(--tint);
+  border-radius: var(--round); }
+.guide li::marker { font-weight: 600; }

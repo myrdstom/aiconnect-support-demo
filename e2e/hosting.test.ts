@@ -65,7 +65,8 @@ test('each photo is downloaded near the size it is shown', async ({ page }) => {
     ));
     return [...new Set(files.filter(Boolean))];
   };
-  expect(await sizesOn('/')).toEqual(['-160.webp']);
+  // The large photo at the top, then the sample customers' small ones.
+  expect(await sizesOn('/')).toEqual(['-400.webp', '-160.webp']);
   expect(await sizesOn('/products')).toEqual(['-400.webp']);
   expect(await sizesOn('/products/kestrel-one')).toEqual(['.webp']);
 });

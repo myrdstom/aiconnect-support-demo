@@ -11,7 +11,7 @@ supplies the tools and the business rules, and holds no AI provider key.
 
 **Stack:** React and Vite on Netlify; Node.js, Express and Postgres on Railway; TypeScript throughout.
 
-![The assistant asks before it requests a replacement](docs/images/approval.png)
+![The support page, with headphones at the centre of rings of sound](docs/images/support.png)
 
 ## Try it in two minutes
 
@@ -19,6 +19,10 @@ supplies the tools and the business rules, and holds no AI provider key.
 2. Choose an AI if the site asks for one.
 3. Say that the steps did not help, and approve the replacement. Its case number appears on the page.
 4. Open **Developer view** at the bottom of the page to see each tool call.
+
+The assistant asks before it acts:
+
+![An approval card that names the item, the email and the problem](docs/images/approval.png)
 
 | The approved replacement | The developer view |
 | --- | --- |

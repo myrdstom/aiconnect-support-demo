@@ -1,0 +1,18 @@
+/* The support page opens on the thing that needs fixing, with sound still coming from it. */
+.hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: 24px; }
+.hero h1 { font-size: 3.75rem; line-height: 1.02; letter-spacing: -0.035em; }
+.hero .lead { gap: 24px; }
+.hero .lead p { font-size: 1.1875rem; color: var(--muted); max-width: 44ch; }
+
+.sound { position: relative; display: grid; place-items: center; aspect-ratio: 1; max-height: 440px; width: 100%;
+  isolation: isolate; }
+/* Rings of sound, each softer than the last, with the bird's two colours meeting across them. */
+.sound::before { content: ''; position: absolute; inset: 0; z-index: -1; margin: auto; aspect-ratio: 1; height: 100%;
+  border-radius: 50%; animation: sound-out 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  background: linear-gradient(135deg, #c9dcf6 15%, #e9e6ee 50%, var(--apricot) 85%);
+  mask: radial-gradient(closest-side, #000 0 46%, rgb(0 0 0 / 62%) 46.4% 64%, rgb(0 0 0 / 34%) 64.4% 82%,
+    rgb(0 0 0 / 15%) 82.4% 99.5%, transparent); }
+.sound .photo { width: 52%; border-radius: 50%; background: none; mix-blend-mode: multiply;
+  filter: brightness(1.06) contrast(1.04); mask: radial-gradient(closest-side, #000 88%, transparent); }
+@keyframes sound-out { from { transform: scale(0.55); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .sound::before { animation: none; } }
